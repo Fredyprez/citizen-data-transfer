@@ -8,7 +8,7 @@ the connected phone or PC, read-only:
 |---|---|
 | Windows | Drive visible with its real files. Writes refused ("The media is write protected"). High-Speed link. |
 | iPhone (USB-C, Files app) | Drive opens and its files are readable. |
-| End-to-end read speed (Windows) | 153.8 MB video in 13.1 s = **11.7 MB/s** |
+| End-to-end read speed (Windows) | 153.8 MB video in 9.26 s = **16.6 MB/s** (16 KB MSC buffer; was 13.1 s = 11.7 MB/s at 4 KB) |
 | Drive-side read speed (Teensy only) | up to **32.8 MB/s** at 16 KB per read |
 
 Test drive: PNY 64 GB USB 3.1, MBR, FAT32 volume "ESD-USB".
@@ -169,6 +169,17 @@ This also means the previous option-2 package could never have linked.
   ```
   The first run of the 4 KB stage after power-up measured 4.5 MB/s, probably
   the drive's cold start.
+- **2026-10-23, after the 16 KB MSC buffer and the `main.cpp` split:**
+  - iPhone transfer: SCSI record shows 1835 commands, all OK after the
+    drive mounted, including 1809 READ(10). No writes attempted.
+  - Drive-side speed unchanged (within noise):
+    ```
+    [bench]  4 KB requests: 18.4 MB/s  (908 ms total, 4096 reads, 221 us per request)
+    [bench]  8 KB requests: 27.8 MB/s  (602 ms total, 2048 reads, 294 us per request)
+    [bench] 16 KB requests: 32.8 MB/s  (510 ms total, 1024 reads, 498 us per request)
+    ```
+  - End-to-end (Windows, same 153.8 MB video, read to nowhere, not cached):
+    9.26 s = **16.6 MB/s**, up from 13.1 s = 11.7 MB/s.
 
 ## Known gaps / next steps
 
@@ -176,9 +187,11 @@ This also means the previous option-2 package could never have linked.
   against BadUSB (the phone only ever talks to the Teensy), but not against
   a maliciously crafted filesystem. **Next milestone:** a synthesized
   read-only exFAT volume plus a SHA-256 manifest file.
-- **Speed.** The phone side hands data over in 4 KB pieces, and each becomes a
-  separate drive read with no overlap. Read-ahead (16 KB) should move the
-  11.7 MB/s end-to-end result closer to the 32.9 MB/s drive-side ceiling.
+- **Speed.** The phone side now hands data over in pieces of up to 16 KB
+  (was 4 KB), which raised end-to-end speed from 11.7 to 16.6 MB/s. Each
+  piece is still a separate drive read with no overlap. Async reads plus
+  read-ahead should move the result closer to the 32.8 MB/s drive-side
+  ceiling.
 - **Development VID/PID.** The board enumerates with Adafruit's test VID/PID
   (`0x239A`/`0xCAFE`). A fielded device needs its own IDs.
 - **Upstream sync.** To update the Adafruit library later, re-vendor it,
