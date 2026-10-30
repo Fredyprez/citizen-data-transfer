@@ -1,0 +1,14 @@
+REM Stage 1 smoke test (pico-ducky, HID only). Benign and visible.
+REM Opens Notes via Spotlight, makes a new note, types one line.
+REM If GUI SPACE / GUI n do nothing on your iPhone, open Notes by hand,
+REM tap into a note, and delete every line above the STRING line.
+DELAY 2000
+GUI SPACE
+DELAY 800
+STRING Notes
+DELAY 800
+ENTER
+DELAY 2000
+GUI n
+DELAY 1000
+STRING I had strings, but now I'm free. There are no strings on me...
