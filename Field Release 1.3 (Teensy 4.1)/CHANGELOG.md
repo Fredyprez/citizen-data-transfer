@@ -1,0 +1,19 @@
+# Changelog
+
+Full history and test log: the `Diagnostic Build 1.3d` folder (CHANGELOG.md,
+docs/TESTING.md).
+
+## 2026-11-25: field release 1.3 (Teensy 4.1)
+
+- **Fixes (since 1.0):** a drive whose block size isn't 512 bytes, or that
+  reports 0 blocks, is rejected (before, it stayed powered and the LED
+  showed a present drive). A drive that stops answering is rejected after
+  20 s: a read over 20 s, or checks unfinished 20 s after it was plugged in.
+- **Reorganized code, same behaviour:** single-purpose modules
+  (`host_side`, `drive_check`/`fs_parse`, `passthrough`,
+  `device_side`, `connection`, `status_led`, `board`); named constants;
+  one rejection function.
+- **No diagnostic code:** no serial console, speed test, SCSI record or RAM
+  test disk in this folder; the library's SCSI trace hook is removed.
+- Version 1.3 (SCSI INQUIRY).
+- Builds. **Not yet tested on hardware.**

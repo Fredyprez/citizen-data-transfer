@@ -1,0 +1,289 @@
+# Testing
+
+Moved from the README on 2026-11-25: how to test the bridge, the results so
+far, and the dated test log. Unit tests for the drive checks' parsing run
+on a PC: `pio test -e native` (README, "Open, build, test").
+
+Environment names changed on 2026-11-25: `teensy41_tinyusb` is now
+`dev_teensy41`, `teensy41_tinyusb_rwtest` is now `dev_rwtest`. Entries below
+dated before then use the old names.
+
+## Results summary
+
+**Status (2026-11-25):** version 1.3 builds for all three folders and the
+12 PC unit tests pass. 1.3 has **not been run on any hardware yet**. The
+custom PCB booted field release 1.0 on 2026-11-19; nothing beyond booting
+is recorded on the PCB. The PCB tests to run next, with a results table:
+"Test procedure (custom PCB, field release 1.3)" below. SRS status:
+`SRS Test Case Status.docx`.
+
+**Status (2026-09-30): read-only passthrough bridge working on hardware.**
+With a flash drive in the Teensy 4.1's host port, the drive's files appear on
+the connected phone or PC, read-only:
+
+| Verified | Result |
+|---|---|
+| Windows | Drive visible with its real files. Writes refused ("The media is write protected"). High-Speed link. |
+| iPhone (USB-C, Files app) | Drive opens and its files are readable. |
+| End-to-end read speed (Windows) | 153.8 MB video in 9.26 s = **16.6 MB/s** (16 KB MSC buffer; was 13.1 s = 11.7 MB/s at 4 KB) |
+| End-to-end read speed with read-ahead (Windows) | 355.1 MB video in 11.64 s = **30.5 MB/s** (median of 3; same file was 20.14 s = 17.6 MB/s before read-ahead). SHA-256 matches a direct read every time. |
+| Drive-side read speed (Teensy only) | up to **32.8 MB/s** at 16 KB per read |
+
+Test drive: PNY 64 GB USB 3.1, MBR, FAT32 volume "ESD-USB".
+
+**2026-11-04: read-ahead added** (README) and tested on Windows: 1.73×
+faster, file contents unchanged. iPhone 17e (2026-11-12): 1 GB copied in
+31.93 s (31.3 MB/s), hash matches.
+
+**2026-11-09: suspicious drives are rejected** (README). Not yet tested
+on hardware.
+
+**2026-11-12: the drive checks fail closed.** The phone sees a drive only
+after every check passes; a failed check read or an unsupported format
+rejects it. The PNY FAT32 drive passes (Windows and iPhone, 2026-11-12);
+rejecting a bad drive is not yet tested on hardware.
+
+## Test procedure (Teensy 4.1, dev build)
+
+**You need:**
+- the Teensy 4.1
+- a USB host cable for the 5-pin header
+- a FAT32 or exFAT flash drive, with an MBR or no partition table (GPT
+  drives are rejected)
+- a PC, and/or a USB-C phone with a USB-C to micro-USB cable
+
+1. **Upload.** In VS Code, select **`env:dev_teensy41`** first. Then press the Teensy's **Program
+   button** when PlatformIO asks: auto-reboot won't find the board, because
+   it enumerates with Adafruit's VID/PID, not PJRC's.
+   *No-button alternative:* open the Teensy's serial port at **134 baud** and
+   close it. The board reboots into the bootloader and Teensy Loader programs
+   it (verified working). Not available after a rejection or after a drive
+   was removed (the bridge is disconnected); use the Program button or
+   replug the bridge.
+2. **PC, no drive.** After 3 s the serial port appears, and a drive with
+   "no medium". The LED blinks slowly.
+3. **Plug the flash drive into the Teensy.** The bridge disconnects for 1 s
+   and reconnects, and "USF-G4 Evidence Bridge" appears with the drive's
+   volume and files,
+   **read-only**. Creating a file is refused. The log shows
+   `[status] device mounted (high speed), drive present, serving it
+   READ-ONLY`. **"high speed" confirms the 480 Mbps link (S1.2).**
+4. **Unplug the flash drive.** The bridge disappears from the PC, volume and
+   serial port together, until another drive is plugged in.
+5. **Phone.** Plug the Teensy (with the drive in it) into the phone. After
+   ~3–5 s the drive appears in Files → Browse under its own volume name.
+   Unplugging the drive should remove it from Files.
+
+**If something fails, send back:**
+- which step failed
+- the serial log
+- the SCSI record: type `l` on the PC after a failed phone session
+- what Windows Device Manager shows
+
+
+## Test procedure (custom PCB, field release 1.3)
+
+For the `Field Release 1.3 (custom PCB)` image. Flashing: that folder's
+README. The field build has no serial log, so the LED and the phone/PC are
+the only results. To see *why* a drive is rejected, run the same drive on
+the Teensy with this folder's `dev_teensy41` build: it logs
+`REJECTED: <reason>`.
+
+**You need:**
+- the PCB, the boot switch, and a USB-C cable to the PC (for flashing)
+- the iPhone 17e and a USB-C to USB-C cable; a Windows PC
+- the PNY FAT32 "ESD-USB" drive with `TestDataset\` and its manifest
+  (2026-11-12 entry)
+- drives to be rejected: a GPT drive, an NTFS drive, a blank drive
+  (sector 0 zeroed), a drive with a damaged FAT boot sector, the Pico
+  HID+MSC gadget, and a drive with 4096-byte blocks if one can be found
+  (some USB hard-drive enclosures)
+- a multimeter (5 V on the USB-A port) and a USB-C power meter (current)
+- a timer
+
+**Every result needs:** the date, the test ID, the firmware (1.3, image
+SHA-256 from the README), the devices (phone model and OS version, drive),
+who ran it, and who reviewed it (the SRS asks for both). Write the result in
+the table below and a dated entry in the test log.
+
+| ID | Test | Steps | Pass if | SRS |
+|---|---|---|---|---|
+| P1 | Image | `certutil -hashfile .pio\build\field_pcb\firmware_ivt.bin SHA256` | Matches the README | — |
+| P2 | Flash and boot | Flash (README steps 1–4), switch to 00, power from the PC with no drive | Slow blink. Nothing new appears on the PC (no drive, no USB device). | S4.2 TC1 |
+| P3 | Accept a drive | Plug the PNY drive into USB-A | LED solid. "ESD-USB" appears on the PC. Time it from plugging in. | S1.1, S4.2 TC2 |
+| P4 | Write refusal | On Windows, the 9 write attempts from 2026-11-12; compare files, times and the raw first 8 MB before and after (on a direct connection) | All 9 refused; nothing changed | S4.1 |
+| P5 | Phone, dataset | Bridge on the iPhone over USB-C. Hash all 10 files (Shortcuts, SHA-256). Time from plugging in until Files shows the drive. | 10 of 10 hashes match. Shown read-only. | S1.4 TC1–5, AC1 |
+| P6 | Phone, 1 GB | Replug the bridge (empty the phone's cache), copy `1GB.bin` to On My iPhone, time it, hash the copy | ≤ 50 s (≥ 20 MB/s); hash matches | S2.2 AC2–3 |
+| P7 | LED during a transfer | Watch the LED during P6 | Fast blink during, solid after | S4.2 TC3–4 |
+| P8 | Removal | Unplug the drive during idle; time it until it disappears. Plug it back in. | Drive disappears from Files/PC; slow blink. Comes back on reinsertion with no replug of the bridge. | S1.1 |
+| P9 | Rejections | For each drive to be rejected: power-cycle the bridge, plug it in, wait 25 s | Double blink; nothing appears on the phone; **0 V** on the USB-A port; stays until the bridge is unplugged | S4.2 AC4 |
+| P10 | Host 5 V switch | Measure USB-A 5 V with the PNY drive in (P3) and after a P9 rejection | About 5 V accepted, about 0 V rejected | — |
+| P11 | Drive timeout (20 s) | **Method not decided.** Needs a drive that stops answering on demand. | Double blink about 20 s after it stops answering | — |
+| P12 | Current | USB-C power meter between phone and bridge: idle with the drive in, and peak during P6 | Peak < 250 mA | S3.2 |
+| P13 | Handling | SRS S3.3: during a long copy, lift 20 cm, rotate 90° each way, set down; 10 times; then compare hashes | No disconnect; hashes match | S3.3 |
+
+### Results (custom PCB, 1.3)
+
+| ID | Date | Phone / PC | Drive | Result | Notes | Run by | Reviewed by |
+|---|---|---|---|---|---|---|---|
+| P1 | 2026-11-25 | — | — | Pass | `242274c7…eb65922`, matches the README (image built 2026-11-25 17:51) | Claude Code, for Samuel Luongo | — |
+| P2 | | | | Not run | | | |
+| P3 | | | | Not run | | | |
+| P4 | | | | Not run | | | |
+| P5 | | | | Not run | | | |
+| P6 | | | | Not run | | | |
+| P7 | | | | Not run | | | |
+| P8 | | | | Not run | | | |
+| P9 GPT | | | | Not run | | | |
+| P9 NTFS | | | | Not run | | | |
+| P9 blank | | | | Not run | | | |
+| P9 damaged boot sector | | | | Not run | | | |
+| P9 HID+MSC gadget | | | | Not run | | | |
+| P9 4K blocks | | | | Not run | Only if such a drive is found | | |
+| P10 | | | | Not run | | | |
+| P11 | | | | Not run | Method not decided | | |
+| P12 | | | | Not run | | | |
+| P13 | | | | Not run | | | |
+
+
+## Test log
+
+- **Old 8 KB FAT12 RAM test disk on iPhone:** the drive appeared, but tapping it
+  froze the Files app. The SCSI record showed every command succeeded, and then
+  iOS simply stopped. With the real FAT32 drive passed through, it opens
+  normally. Conclusion: iOS didn't accept the tiny FAT12 test image. Read-only
+  mode itself works on iOS.
+- **Drive-side read speed (PNY 64 GB), per request size:**
+  ```
+  [bench]  4 KB requests: 18.6 MB/s  (899 ms total, 4096 reads, 219 us per request)
+  [bench]  8 KB requests: 27.8 MB/s  (601 ms total, 2048 reads, 293 us per request)
+  [bench] 16 KB requests: 32.9 MB/s  (509 ms total, 1024 reads, 497 us per request)
+  ```
+  The first run of the 4 KB stage after power-up measured 4.5 MB/s, probably
+  the drive's cold start.
+- **2026-10-23, after the 16 KB MSC buffer and the `main.cpp` split:**
+  - iPhone transfer: SCSI record shows 1835 commands, all OK after the
+    drive mounted, including 1809 READ(10). No writes attempted.
+  - Drive-side speed unchanged (within noise):
+    ```
+    [bench]  4 KB requests: 18.4 MB/s  (908 ms total, 4096 reads, 221 us per request)
+    [bench]  8 KB requests: 27.8 MB/s  (602 ms total, 2048 reads, 294 us per request)
+    [bench] 16 KB requests: 32.8 MB/s  (510 ms total, 1024 reads, 498 us per request)
+    ```
+  - End-to-end (Windows, same 153.8 MB video, read to nowhere, not cached):
+    9.26 s = **16.6 MB/s**, up from 13.1 s = 11.7 MB/s.
+- **2026-11-04, read-ahead before/after (Windows):** 32 GB PNY USB 3.1 drive,
+  FAT32 "ESD-USB", file `Team 4 Video Report Week 10.mp4` (355.1 MB). Each
+  run read the whole file with `Get-FileHash` (SHA-256) right after
+  reconnecting the Teensy, so nothing came from Windows' cache.
+  | Run | Old firmware | Read-ahead firmware |
+  |---|---|---|
+  | 1 | 20.04 s, 17.7 MB/s | 11.65 s, 30.5 MB/s |
+  | 2 | 20.14 s, 17.6 MB/s | 11.55 s, 30.7 MB/s |
+  | 3 | 20.21 s, 17.6 MB/s | 11.64 s, 30.5 MB/s |
+  | **Median** | **20.14 s, 17.6 MB/s** | **11.64 s, 30.5 MB/s** |
+  - All six SHA-256 values match the file read with the drive plugged
+    straight into the PC (`CAEB56EF…ACF4BAC8`; 3.64 s at 97.5 MB/s over
+    USB 3, so not comparable with the bridge's USB 2 host port).
+  - Read-ahead reaches 93% of the 32.8 MB/s drive-side ceiling.
+  - Observed: after the drive had been plugged straight into the PC, Windows
+    reported the bridge volume as "Full Repair Needed" (`fsutil`: dirty).
+    The flag is stored on the drive, and the bridge can't write. The likely
+    cause is the direct connection; this is not yet confirmed.
+- **2026-11-12, fail-closed drive checks, drive unplugged on the phone:**
+  phone model not recorded; PNY FAT32 "ESD-USB". SCSI record (`l`), 628
+  commands:
+  - Entries 0–45: the phone polled TEST UNIT READY ("medium not present")
+    until the drive was presented. Entry 46 onwards: the drive was presented
+    and browsed (552 READ(10), all OK). So the PNY drive passed the new
+    checks.
+  - After the drive was unplugged: the same READ(10) failed 13 times with
+    "medium not present", then the phone sent nothing more. No stale data
+    was served.
+  - No INQUIRY after the unplug (or before entry 46): the phone never
+    noticed the 50 ms disconnect/reconnect, and Files kept showing the
+    drive. Fixed the same day: the bridge is now connected only while a
+    drive is presented. Tested 2026-11-12 on Windows and the iPhone 17e
+    (next entry).
+- **2026-11-12, SRS tests on Windows and iPhone:** bridge firmware with the
+  fix above; PNY USB 3.1 32 GB, FAT32 "ESD-USB"; HP Victus 15 (Windows 11
+  Home 26300); iPhone 17e, iOS 27.2. Run and watched by Samuel Luongo.
+  - Write attempts (Windows, through the bridge): create file, copy onto
+    the drive, create folder, append, overwrite, rename, delete, change
+    modified time, set read-only. All 9 refused ("The media is write
+    protected"). Before and after: names, paths, sizes, created/modified/
+    accessed times, attributes and SHA-256 identical, and the raw first 8 MB
+    (boot sector, FATs, root directory) has the same SHA-256. The SCSI
+    record (`c`) shows no WRITE command reached the bridge.
+  - Windows re-mounted the drive 7 times in about 2 minutes (System log:
+    disk event 51, "error ... during a paging operation"; the disk number
+    went DR6 → DR13). The bridge stayed connected; every SCSI command
+    succeeded and each cycle started with INQUIRY. Likely Windows failing
+    to write to a dirty, write-protected volume. Not yet seen on a phone.
+  - LED: solid with the drive idle, fast blink during a 30 s raw read
+    (914 MB at 30.5 MB/s), solid after, slow blink with the drive unplugged.
+  - Drive removal (Windows): unplugging the drive removed the bridge
+    entirely (drive, USB device and serial port); plugging it back in
+    brought D: back with identical files, without replugging the bridge.
+    iPhone: ESD-USB disappeared and came back in about 1–2 s each way.
+  - Direct connection: `chkdsk` (report only) found no problems; the dirty
+    flag stays set. Wrote a test dataset to `TestDataset\`: 10 files
+    (0 B to 1,000,000,000 B, 3 folder levels, a name with spaces and
+    non-ASCII characters, one odd-second modified time). FAT32 stored
+    10:00:03 as 10:00:04 (2 s precision). Ejected safely.
+  - Dataset through the bridge (Windows): counts, names, paths, sizes,
+    created and modified times and SHA-256 all match the direct-connection
+    manifest. `1GB.bin` read in 34.70 s = 28.8 MB/s
+    (`A1F08A6F…B81524F0`).
+  - Dataset on the iPhone (Shortcuts "Generate Hash", SHA-256): all 10
+    hashes match; created and modified dates match to the minute (Files
+    shows no seconds). Copying `1GB.bin` to On My iPhone took 31.93 s =
+    31.3 MB/s, and the copy's hash matches. A first try timed 11 s, which
+    is above the bridge's 32.9 MB/s ceiling, so the phone was copying from
+    its cache; the bridge was replugged before the timed run. Shortcut
+    hash times (≤ 1 s) are not bridge timings: the file is copied in before
+    the timer starts.
+  - iPhone write attempts: Files shows the drive as read-only and offers no
+    rename, delete, new folder or paste.
+- **2026-11-15, rejection and drive removal (iPhone 17e, Pico HID+MSC test
+  gadget):**
+  - Rejecting the HID gadget put the Teensy into its bootloader (red LED,
+    HalfKay `16C0:0478` on the PC) instead of the rejection. Cause and fix:
+    CHANGELOG 2026-11-15 (`tusb_no_halt`).
+  - 1 s disconnect/reconnect on drive removal: Files kept the removed drive.
+    The phone session's SCSI record ends with `READ(10) x595 ok`; nothing
+    after the unplug (no INQUIRY), so the phone never noticed the
+    disconnect.
+  - Current behaviour (disconnect on removal until the next drive, serial
+    log after 3 s with no drive at power-up) reported working by Samuel
+    Luongo. The individual results (removal time, drive plugged in after
+    "no medium", the gadget's double blink) were not recorded.
+- **Custom PCB bring-up (date not recorded, before 2026-11-19):** from the
+  CHANGELOG and the field release README. The team's MCUXpresso LED blink
+  image booted from flash on the PCB, and `BT_FUSE_SEL` was burned (boot
+  switch 00 = flash, 01 = serial downloader). Not recorded: the date, who
+  ran it, the fuse read-back values, and whether the PlatformIO
+  `custom_board_blink` test was also run.
+- **2026-11-19, field release 1.0 on the custom PCB:** from the field
+  release CHANGELOG.
+  - First try: `firmware_spt.bin` written with SPT. The board fell back to
+    the serial downloader (the ROM rejected the image). Likely cause: SPT
+    wrote the application-only bin at `0x60000000`, over the FCB and IVT.
+  - Second try: `firmware_ivt.bin` (IVT at `0x60001000`), written with SPT
+    using the same steps as the blink image. **It booted:** the first
+    Teensy-core image to run on the board.
+  - Not recorded: who ran it, what showed that it booted (LED pattern),
+    and the image hash. Drive passthrough, write refusal, rejection and
+    removal were not tested.
+- **2026-11-25, version 1.3, PC checks only:** run by Claude Code at Samuel
+  Luongo's request; no reviewer.
+  - Unit tests (`pio test -e native` in this folder, MSYS2 UCRT64 g++):
+    **12 of 12 pass** in 2.0 s. They cover `fs_parse` only: boot sector
+    type, sector size and volume size checks, the `55 AA` signature, and
+    MBR entry fields. Not covered: the decisions in `drive_check.cpp`
+    (GPT, partition at LBA 0 or past the end, no partitions, block size
+    other than 512, 0 blocks) and the 20 s timeout in `passthrough.cpp`.
+  - `Field Release 1.3 (custom PCB)`: `firmware_ivt.bin` (built 2026-11-25
+    17:51) has SHA-256 `242274c7…eb65922`, matching its README (test P1).
+  - No hardware test of 1.3 yet. Next: P2–P13 above.
+
