@@ -10,6 +10,15 @@ dated before then use the old names.
 
 ## Results summary
 
+**Status (2026-11-29):** field release 1.3 tested on the Teensy 4.1 (test
+log, last three entries).
+- exFAT and a USB-C drive through an adapter work on the iPhone 17e. All
+  10 dataset hashes match, and 1.01 GB copied at 32.6 MB/s.
+- A second phone works: the Samsung Galaxy A16 5G (Android).
+- Every device in the S1.1 rejection set is rejected: a keyboard, a USB
+  network adapter, a GPT drive, an NTFS drive and a corrupted boot sector.
+- Still not run on the custom PCB.
+
 **Status (2026-11-25):** version 1.3 builds for all three folders and the
 12 PC unit tests pass. 1.3 has **not been run on any hardware yet**. The
 custom PCB booted field release 1.0 on 2026-11-19; nothing beyond booting
@@ -286,4 +295,40 @@ the table below and a dated entry in the test log.
   - `Field Release 1.3 (custom PCB)`: `firmware_ivt.bin` (built 2026-11-25
     17:51) has SHA-256 `242274c7…eb65922`, matching its README (test P1).
   - No hardware test of 1.3 yet. Next: P2–P13 above.
+- **Android, Samsung Galaxy A16 5G (date not recorded, before
+  2026-11-29):** run by Fredy Perez; PNY FAT32 "ESD-USB" drive. Firmware
+  and Android version not recorded.
+  - The drive appeared in Files in 4 s. OTG didn't need to be turned on.
+  - SHA-256 of files copied to the phone and uploaded to Axon matched.
+  - No writes and no file modifications were allowed.
+  - LED showed the rejected, transferring and ready states.
+  - Removing the drive made the phone show an error.
+  - 1 GB uploaded to Axon in the browser at 18.87 MB/s. The upload is the
+    bottleneck, so this doesn't measure the bridge. A timed copy to the
+    phone's own storage is still needed for S2.2.
+- **2026-11-27 and 2026-11-29, exFAT and a USB-C drive through an
+  adapter:** field release 1.3 (Teensy 4.1); USB-C exFAT flash drive
+  through a USB-C to USB-A adapter; iPhone 17e. Run by Samuel Luongo.
+  - 2026-11-27: hashes matched; speed similar to the PNY FAT32 drive.
+  - 2026-11-29: all 10 dataset files hash-matched. 1.01 GB copied in
+    31.02 s = 32.6 MB/s.
+  - Files showed the drive read-only, so no write could be attempted (the
+    SCSI write-protect layer; the WRITE(10) refusal layer wasn't reached).
+- **2026-11-29, S1.1 rejection set (SRS v2.2 test case 5):** field release
+  1.3 (Teensy 4.1), iPhone 17e. Run by Samuel Luongo. Each drive layout was
+  set up with diskpart and checked with `Get-Disk` before its test.
+  - GPT drive (29.3 GB USB drive, GPT, one exFAT partition): rejected.
+  - NTFS drive (same drive, MBR, one NTFS partition, type `0x07`):
+    rejected.
+  - Corrupted boot sector (same drive, MBR, one partition at sector 16384
+    that was never formatted, so its boot sector is leftover data):
+    rejected. The boot sector wasn't read back before the test. Zeroing the
+    boot sector of a formatted volume from PowerShell was tried first;
+    Windows refused the write, so nothing was changed.
+  - USB keyboard: rejected.
+  - USB-to-Ethernet adapter: rejected.
+  - Each rejection: double blink, nothing appeared in Files.
+  - Dropped: the blank-drive case. On this removable drive, Windows
+    rewrites an MBR right after `diskpart clean`, so sector 0 can't be left
+    blank without a disk editor.
 

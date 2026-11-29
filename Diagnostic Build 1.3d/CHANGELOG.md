@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-29: test results recorded (documentation only)
+
+No firmware change.
+- `docs/TESTING.md`: new 2026-11-29 status in the results summary, and
+  three test log entries: the Galaxy A16 5G (Android) test, exFAT with a
+  USB-C drive through an adapter, and the S1.1 rejection set (GPT, NTFS,
+  corrupted boot sector, keyboard, network adapter).
+- `docs/SRS Test Case Status.docx`: status as of 2026-11-29. Added S1.1
+  test case 5 (SRS v2.2) and three rows in "Tests on record". S1.4 test case
+  6 and S3.3 test case 7 are now Pass, and S4.2 criterion 4 is now Partial.
+  Updated the evidence for exFAT and Android, the summary (92 items: 48
+  pass, 9 partial, 23 not run, 12 blocked), the next tests and the
+  record-keeping notes.
+- Android test drive added (PNY FAT32 "ESD-USB") in both documents.
+
 ## 2026-11-25: three separate build folders
 
 At the team's request the firmware is kept as three separate folders
