@@ -4,7 +4,7 @@ USF CIS4910 Group 4. The Evidence Bridge sits between a citizen's flash
 drive and a deputy's phone. The phone sees the drive's files **read-only**
 and never talks to the drive directly.
 
-The firmware is kept as three folders in `Downloads`. This file explains
+The firmware is kept as three folders in this repository. This file explains
 how they differ and which one to use. Each folder's own README has the full
 details.
 
@@ -135,7 +135,8 @@ port at 134 baud, but only while it is connected.
 
 ## Old folders
 
-These are earlier versions, kept for reference. Don't build or flash them:
+These are earlier versions. They are not in this repository; they are kept
+for reference in `Downloads` on the original PC. Don't build or flash them:
 `Field Release (OUT OF DATE)`, `Field Release 1.1 (OUT OF DATE)`,
 `Field Release Devboard (OUT OF DATE)` and
 `Field Release Devboard 1.1 (OUT OF DATE)`.
