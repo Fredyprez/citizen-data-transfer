@@ -3,6 +3,13 @@
 Full history and test log: the `Diagnostic Build 1.3d` folder (CHANGELOG.md,
 docs/TESTING.md).
 
+## 2026-11-29: library folder fixed (no firmware change)
+
+- `lib/lib/Adafruit_TinyUSB_Arduino` moved to `lib/Adafruit_TinyUSB_Arduino`.
+  One level too deep, PlatformIO couldn't find it and the build failed
+  (`Adafruit_TinyUSB.h: No such file`). Rebuilt: `firmware.hex` SHA-256
+  `2677f1ee…532bf8e5`, matching the README.
+
 ## 2026-11-25: field release 1.3 (Teensy 4.1)
 
 - **Fixes (since 1.0):** a drive whose block size isn't 512 bytes, or that

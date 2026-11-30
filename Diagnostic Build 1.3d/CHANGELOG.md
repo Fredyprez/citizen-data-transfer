@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29: library folder fixed (no firmware change)
+
+- In all three folders, `lib/lib/Adafruit_TinyUSB_Arduino` moved to
+  `lib/Adafruit_TinyUSB_Arduino`. One level too deep, PlatformIO couldn't
+  find it and every build failed (`Adafruit_TinyUSB.h: No such file`).
+- Rebuilt after the move: `dev_teensy41` builds and the 12 native unit tests
+  pass. The field images match their READMEs: custom PCB `firmware_ivt.bin`
+  `242274c7…eb65922`, Teensy 4.1 `firmware.hex` `2677f1ee…532bf8e5`.
+
 ## 2026-11-29: test results recorded (documentation only)
 
 No firmware change.
