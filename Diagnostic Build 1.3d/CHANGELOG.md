@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-30: test reviewer recorded (documentation only)
+
+- Fredy Perez reviewed five tests: 2026-11-04 read-ahead, 2026-11-12 SRS
+  tests, 2026-11-15 HID gadget rejection, 2026-11-27/29 exFAT and USB-C
+  drive, 2026-11-29 rejection set. Added to
+  `docs/TESTING.md` (test log) and `docs/SRS Test Case Status.docx` ("Tests
+  on record" and the record-keeping notes). Samuel Luongo is recorded as
+  the executor of the 2026-11-04 and 2026-11-15 tests.
+- Isaac Dube reviewed the Android test (Galaxy A16 5G, run by Fredy Perez).
+- Samuel Luongo reviewed the 2026-11-25 PC checks run by Claude Code (unit
+  tests and the PCB image hash, test P1).
+
 ## 2026-11-29: library folder fixed (no firmware change)
 
 - In all three folders, `lib/lib/Adafruit_TinyUSB_Arduino` moved to

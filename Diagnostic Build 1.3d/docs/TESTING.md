@@ -135,7 +135,7 @@ the table below and a dated entry in the test log.
 
 | ID | Date | Phone / PC | Drive | Result | Notes | Run by | Reviewed by |
 |---|---|---|---|---|---|---|---|
-| P1 | 2026-11-25 | — | — | Pass | `242274c7…eb65922`, matches the README (image built 2026-11-25 17:51) | Claude Code, for Samuel Luongo | — |
+| P1 | 2026-11-25 | — | — | Pass | `242274c7…eb65922`, matches the README (image built 2026-11-25 17:51) | Claude Code, for Samuel Luongo | Samuel Luongo |
 | P2 | | | | Not run | | | |
 | P3 | | | | Not run | | | |
 | P4 | | | | Not run | | | |
@@ -181,7 +181,8 @@ the table below and a dated entry in the test log.
     ```
   - End-to-end (Windows, same 153.8 MB video, read to nowhere, not cached):
     9.26 s = **16.6 MB/s**, up from 13.1 s = 11.7 MB/s.
-- **2026-11-04, read-ahead before/after (Windows):** 32 GB PNY USB 3.1 drive,
+- **2026-11-04, read-ahead before/after (Windows):** run by Samuel
+  Luongo; reviewed by Fredy Perez (both recorded 2026-11-30). 32 GB PNY USB 3.1 drive,
   FAT32 "ESD-USB", file `Team 4 Video Report Week 10.mp4` (355.1 MB). Each
   run read the whole file with `Get-FileHash` (SHA-256) right after
   reconnecting the Teensy, so nothing came from Windows' cache.
@@ -216,7 +217,8 @@ the table below and a dated entry in the test log.
     (next entry).
 - **2026-11-12, SRS tests on Windows and iPhone:** bridge firmware with the
   fix above; PNY USB 3.1 32 GB, FAT32 "ESD-USB"; HP Victus 15 (Windows 11
-  Home 26300); iPhone 17e, iOS 27.2. Run and watched by Samuel Luongo.
+  Home 26300); iPhone 17e, iOS 27.2. Run and watched by Samuel Luongo;
+  reviewed by Fredy Perez (recorded 2026-11-30).
   - Write attempts (Windows, through the bridge): create file, copy onto
     the drive, create folder, append, overwrite, rename, delete, change
     modified time, set read-only. All 9 refused ("The media is write
@@ -255,7 +257,8 @@ the table below and a dated entry in the test log.
   - iPhone write attempts: Files shows the drive as read-only and offers no
     rename, delete, new folder or paste.
 - **2026-11-15, rejection and drive removal (iPhone 17e, Pico HID+MSC test
-  gadget):**
+  gadget):** run by Samuel Luongo; HID gadget rejection reviewed by Fredy
+  Perez (both recorded 2026-11-30).
   - Rejecting the HID gadget put the Teensy into its bootloader (red LED,
     HalfKay `16C0:0478` on the PC) instead of the rejection. Cause and fix:
     CHANGELOG 2026-11-15 (`tusb_no_halt`).
@@ -285,7 +288,7 @@ the table below and a dated entry in the test log.
     and the image hash. Drive passthrough, write refusal, rejection and
     removal were not tested.
 - **2026-11-25, version 1.3, PC checks only:** run by Claude Code at Samuel
-  Luongo's request; no reviewer.
+  Luongo's request; reviewed by Samuel Luongo (recorded 2026-11-30).
   - Unit tests (`pio test -e native` in this folder, MSYS2 UCRT64 g++):
     **12 of 12 pass** in 2.0 s. They cover `fs_parse` only: boot sector
     type, sector size and volume size checks, the `55 AA` signature, and
@@ -296,7 +299,8 @@ the table below and a dated entry in the test log.
     17:51) has SHA-256 `242274c7…eb65922`, matching its README (test P1).
   - No hardware test of 1.3 yet. Next: P2–P13 above.
 - **Android, Samsung Galaxy A16 5G (date not recorded, before
-  2026-11-29):** run by Fredy Perez; PNY FAT32 "ESD-USB" drive. Firmware
+  2026-11-29):** run by Fredy Perez; reviewed by Isaac Dube (recorded
+  2026-11-30); PNY FAT32 "ESD-USB" drive. Firmware
   and Android version not recorded.
   - The drive appeared in Files in 4 s. OTG didn't need to be turned on.
   - SHA-256 of files copied to the phone and uploaded to Axon matched.
@@ -308,14 +312,16 @@ the table below and a dated entry in the test log.
     phone's own storage is still needed for S2.2.
 - **2026-11-27 and 2026-11-29, exFAT and a USB-C drive through an
   adapter:** field release 1.3 (Teensy 4.1); USB-C exFAT flash drive
-  through a USB-C to USB-A adapter; iPhone 17e. Run by Samuel Luongo.
+  through a USB-C to USB-A adapter; iPhone 17e. Run by Samuel Luongo;
+  reviewed by Fredy Perez (recorded 2026-11-30).
   - 2026-11-27: hashes matched; speed similar to the PNY FAT32 drive.
   - 2026-11-29: all 10 dataset files hash-matched. 1.01 GB copied in
     31.02 s = 32.6 MB/s.
   - Files showed the drive read-only, so no write could be attempted (the
     SCSI write-protect layer; the WRITE(10) refusal layer wasn't reached).
 - **2026-11-29, S1.1 rejection set (SRS v2.2 test case 5):** field release
-  1.3 (Teensy 4.1), iPhone 17e. Run by Samuel Luongo. Each drive layout was
+  1.3 (Teensy 4.1), iPhone 17e. Run by Samuel Luongo; reviewed by Fredy
+  Perez (recorded 2026-11-30). Each drive layout was
   set up with diskpart and checked with `Get-Disk` before its test.
   - GPT drive (29.3 GB USB drive, GPT, one exFAT partition): rejected.
   - NTFS drive (same drive, MBR, one NTFS partition, type `0x07`):

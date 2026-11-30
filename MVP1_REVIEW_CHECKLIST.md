@@ -88,7 +88,8 @@ repo, so none of those could be confirmed. They're marked open.
 still need a run on hardware before the final demo.
 
 ## Android test results (Fredy Perez)
-Phone: Samsung Galaxy A16 5G. Drive: PNY FAT32 "ESD-USB".
+Phone: Samsung Galaxy A16 5G. Drive: PNY FAT32 "ESD-USB". Executor / reviewer:
+Fredy Perez / Isaac Dube (reviewer recorded 2026-11-30).
 
 | Check | Result |
 |---|---|
@@ -126,13 +127,16 @@ USB-C to USB-A adapter.
 | Date | 2026-11-27; dataset hashes and the timed 1 GB copy on 2026-11-29 |
 | Board and firmware | Teensy 4.1, Field Release 1.3 (Teensy 4.1) |
 | Phone | iPhone 17e |
+| Executor / reviewer | Samuel Luongo / Fredy Perez (reviewer recorded 2026-11-30) |
 | Drive | USB-C flash drive, exFAT, through a USB-C to USB-A adapter |
 | SHA-256 of transferred files | 10 of 10 files in the dataset matched |
 | Write refusal (S4.1) | Every write attempt was blocked: the Files app showed the drive as read-only. This is the first protection layer, the SCSI write-protect bit. The second layer, refusing a WRITE(10) that arrives anyway, wasn't reached; the 2026-11-12 Windows test (9 attempts refused) covers it. |
 | Speed | 1.01 GB in 31.02 s = **32.6 MB/s** (requirement: 20 MB/s). Close to the iPhone's 31.3 MB/s with the FAT32 USB-A drive on 2026-11-12. |
 
 ## Rejection set results (S1.1 test case 5)
-Teensy 4.1, Field Release 1.3 (Teensy 4.1), iPhone 17e. Run by Samuel Luongo.
+Teensy 4.1, Field Release 1.3 (Teensy 4.1), iPhone 17e. Run by Samuel Luongo;
+reviewed by Fredy Perez (recorded 2026-11-30), including the 2026-11-15 HID
+gadget rejection.
 Expected for each: LED double-blinks, nothing appears in Files.
 
 | Date | Device | Setup | Result |
