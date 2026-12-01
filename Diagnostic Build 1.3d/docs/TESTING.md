@@ -337,4 +337,8 @@ the table below and a dated entry in the test log.
   - Dropped: the blank-drive case. On this removable drive, Windows
     rewrites an MBR right after `diskpart clean`, so sector 0 can't be left
     blank without a disk editor.
+- **2026-11-30, Pico HID+MSC gadget rejection, re-run:** field release 1.3
+  (Teensy 4.1), iPhone 17e. Run by Samuel Luongo; reviewed by Fredy Perez.
+  The gadget (a keyboard plus storage) was rejected. This replaces the
+  2026-11-15 result, which wasn't written down.
 

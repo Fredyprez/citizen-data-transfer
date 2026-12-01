@@ -11,6 +11,9 @@
 - Isaac Dube reviewed the Android test (Galaxy A16 5G, run by Fredy Perez).
 - Samuel Luongo reviewed the 2026-11-25 PC checks run by Claude Code (unit
   tests and the PCB image hash, test P1).
+- New test recorded: 2026-11-30, Pico HID+MSC gadget rejected (run by
+  Samuel Luongo, reviewed by Fredy Perez), replacing the unrecorded
+  2026-11-15 result. Added to `docs/TESTING.md` and the SRS status doc.
 
 ## 2026-11-29: library folder fixed (no firmware change)
 

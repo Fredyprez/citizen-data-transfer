@@ -142,6 +142,7 @@ Expected for each: LED double-blinks, nothing appears in Files.
 | Date | Device | Setup | Result |
 |---|---|---|---|
 | 2026-11-15 | Pico HID+MSC gadget | Keyboard plus storage | Rejected (details not recorded) |
+| 2026-11-30 | Pico HID+MSC gadget, re-run | Keyboard plus storage. Run by Samuel Luongo; reviewed by Fredy Perez | **Rejected** |
 | 2026-11-29 | GPT drive | 29.3 GB USB drive, GPT, one exFAT partition "GPTTEST" (checked with `Get-Disk`) | **Rejected** |
 | 2026-11-29 | NTFS drive | Same drive, MBR, one NTFS partition (type `0x07`) "NTFTEST" (checked with `Get-Disk`) | **Rejected** |
 | 2026-11-29 | Keyboard | USB keyboard | **Rejected** |
