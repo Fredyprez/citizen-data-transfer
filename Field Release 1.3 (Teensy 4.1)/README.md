@@ -106,6 +106,12 @@ Program button.
 - GPT, NTFS, APFS and HFS+ drives are rejected. Reformatting as FAT32 or
   exFAT with an MBR fixes this.
 - The reason for a rejection can't be seen; the LED only double-blinks.
+- A device whose USB configuration descriptor is over 256 bytes is never
+  set up: the LED keeps the slow blink and its power stays on, but nothing
+  reaches the phone. Plain flash drives and USB SSDs use about 32–85 bytes;
+  only composite devices (extra HID, hub or vendor interfaces) get that
+  large, and those would be rejected anyway. Accepted: no risk to the drive
+  or the evidence.
 - The 20 s drive timeout assumes the phone waits 30 s for each command, as
   Linux/Android and macOS do. The iPhone's own timeout hasn't been measured.
 - The USB vendor/product ID is still Adafruit's test ID (`0x239A`/`0xCAFE`).

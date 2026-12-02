@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-02: 256-byte configuration descriptor limit logged (documentation only)
+
+- Known limitations in all four READMEs: a device with a configuration
+  descriptor over 256 bytes (`CFG_TUH_ENUMERATION_BUFSIZE`) is never set
+  up, not formally rejected. Plain drives are about 32–85 bytes; only
+  composite devices exceed it. Accepted as no risk to the drive or the
+  evidence; no firmware change.
+
+## 2026-12-02: current draw was on the custom PCB (documentation only)
+
+- The 2026-12-01 current measurement (peak 220 mA, idle 170 mA) was on the
+  custom PCB, not the Teensy 4.1. Corrected in `docs/TESTING.md` (test log;
+  P12 recorded as Pass) and `docs/SRS Test Case Status.docx`: S3.2 test
+  cases 2 and 3 and criterion 1 Partial → Pass; criterion 2 (idle ≤ 50 mA)
+  stays Blocked. Summary now 52 pass, 9 partial, 20 not run, 11 blocked.
+
 ## 2026-12-01: custom PCB status LED moved to the middle LED
 
 - `src/board.cpp` (all three folders, identical): with `CUSTOM_PCB`, the

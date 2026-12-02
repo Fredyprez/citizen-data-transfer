@@ -114,6 +114,11 @@ never in `src/`, so `src/` stays identical to the field releases'.
   the partition table and boot sectors. A synthesized volume is on hold
   until discussed with the sponsor.
 - GPT, NTFS, APFS and HFS+ drives are rejected.
+- A device whose USB configuration descriptor is over 256 bytes is never
+  set up (slow blink, power stays on, nothing reaches the phone). Plain
+  drives use about 32–85 bytes; only composite devices get that large, and
+  those would be rejected anyway. Accepted: no risk to the drive or the
+  evidence.
 - The iPhone's own command timeout hasn't been measured (the 20 s drive
   timeout assumes 30 s). To measure it, delay the RAM test disk's read reply
   and see in the SCSI record when the iPhone gives up.
