@@ -19,7 +19,7 @@ firmware fix must be made in all three.
 | Board | the team's custom i.MX RT1062 PCB (W25Q16DV 2 MB flash) |
 | Build environment | `field_pcb` |
 | **File to flash** | **`.pio\build\field_pcb\firmware_ivt.bin`** |
-| Image SHA-256 | `06eb27c59e3adae950c5d1efb9e83ea5d5b1c64f966aebefe6f240576aa2334f` |
+| Image SHA-256 | `13bc33a4cbec73ef56205aab18109df2dbe85f5f36d8c3b0a8829d77891c34f5` |
 | Status | Builds. **Not yet tested on hardware.** Same behaviour as 1.0 (booted on the PCB, 2026-11-19) plus two fixes: drives with blocks other than 512 bytes are rejected, and a drive that stops answering is rejected after 20 s. |
 
 ## What it does

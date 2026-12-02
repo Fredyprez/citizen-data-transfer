@@ -3,18 +3,6 @@
 Full history and test log: the `Diagnostic Build 1.3d` folder (CHANGELOG.md,
 docs/TESTING.md).
 
-## 2026-12-02: processor clock 600 MHz → 150 MHz
-
-- `platformio.ini`: `board_build.f_cpu = 150000000` in `field_pcb`, to cut
-  current draw (the 600 MHz build measured 170 mA idle, 220 mA peak). The
-  Teensy core lowers the core voltage to match. The USB controllers keep
-  their own 480 MHz clocks.
-- New `firmware_ivt.bin` SHA-256
-  `06eb27c59e3adae950c5d1efb9e83ea5d5b1c64f966aebefe6f240576aa2334f`
-  (READMEs updated). The boot header (first 4 KB) is unchanged, so it
-  flashes the same way. **Not yet tested on hardware**: re-run P1, P5, P6
-  (≥ 20 MB/s), P9 and P12.
-
 ## 2026-12-01: status LED moved to the middle LED
 
 - `src/board.cpp` (custom PCB): the status LED is now the middle LED, pad

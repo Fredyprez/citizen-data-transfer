@@ -1,20 +1,5 @@
 # Changelog
 
-## 2026-12-02: custom PCB clock 150 MHz (custom PCB folder only)
-
-- `Field Release 1.3 (custom PCB)/platformio.ini`: `field_pcb` now runs the
-  processor at 150 MHz instead of 600 MHz, to cut current draw. New image
-  `06eb27c5…6aa2334f`; boot header unchanged. Not tested on hardware yet.
-  This folder and the Teensy 4.1 field release still run at 600 MHz.
-
-## 2026-12-02: current draw was on the custom PCB (documentation only)
-
-- The 2026-12-01 current measurement (peak 220 mA, idle 170 mA) was on the
-  custom PCB, not the Teensy 4.1. Corrected in `docs/TESTING.md` (test log;
-  P12 recorded as Pass) and `docs/SRS Test Case Status.docx`: S3.2 test
-  cases 2 and 3 and criterion 1 Partial → Pass; criterion 2 (idle ≤ 50 mA)
-  stays Blocked. Summary now 52 pass, 9 partial, 20 not run, 11 blocked.
-
 ## 2026-12-01: custom PCB status LED moved to the middle LED
 
 - `src/board.cpp` (all three folders, identical): with `CUSTOM_PCB`, the
