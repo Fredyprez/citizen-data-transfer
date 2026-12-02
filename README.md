@@ -30,7 +30,7 @@ details.
 |---|---|---|---|
 | Build environment | `field_pcb` | `field_teensy41` | `dev_teensy41` (also `dev_rwtest`, `custom_board_blink`, `native`) |
 | File to flash | `.pio\build\field_pcb\firmware_ivt.bin` | `.pio\build\field_teensy41\firmware.hex` | `.pio\build\dev_teensy41\firmware.hex` |
-| Image SHA-256 | `13bc33a4cbec73ef56205aab18109df2dbe85f5f36d8c3b0a8829d77891c34f5` | `2677f1eedba24998b1832fd9688894bd4d6352468d2d801593c8c656532bf8e5` | Not published (not a release) |
+| Image SHA-256 | `06eb27c59e3adae950c5d1efb9e83ea5d5b1c64f966aebefe6f240576aa2334f` | `2677f1eedba24998b1832fd9688894bd4d6352468d2d801593c8c656532bf8e5` | Not published (not a release) |
 | Flashed with | NXP MCUXpresso Secure Provisioning Tool (SPT) | PlatformIO Upload -> Teensy Loader, Program button | PlatformIO Upload -> Teensy Loader, Program button |
 | Version reported to the phone | 1.3 | 1.3 | 1.3d |
 | Drive port | USB-A | 5-pin host header + USB-A host cable | 5-pin host header + USB-A host cable |
