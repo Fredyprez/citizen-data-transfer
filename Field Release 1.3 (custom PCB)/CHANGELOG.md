@@ -3,6 +3,15 @@
 Full history and test log: the `Diagnostic Build 1.3d` folder (CHANGELOG.md,
 docs/TESTING.md).
 
+## 2026-12-01: status LED moved to the middle LED
+
+- `src/board.cpp` (custom PCB): the status LED is now the middle LED, pad
+  `GPIO_B1_09` (GPIO7 bit 25), instead of the top LED, pad `GPIO_B1_08`.
+- New `firmware_ivt.bin` SHA-256
+  `13bc33a4cbec73ef56205aab18109df2dbe85f5f36d8c3b0a8829d77891c34f5`
+  (README updated). The boot header (first 4 KB) is unchanged, so it
+  flashes the same way. Version still reported as 1.3.
+
 ## 2026-11-29: library folder fixed (no firmware change)
 
 - `lib/lib/Adafruit_TinyUSB_Arduino` moved to `lib/Adafruit_TinyUSB_Arduino`.

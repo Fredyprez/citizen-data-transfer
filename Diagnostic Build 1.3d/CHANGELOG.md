@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-01: custom PCB status LED moved to the middle LED
+
+- `src/board.cpp` (all three folders, identical): with `CUSTOM_PCB`, the
+  status LED is the middle LED, pad `GPIO_B1_09` (GPIO7 bit 25), instead of
+  the top LED, pad `GPIO_B1_08`. The Teensy branch (pin 13) is unchanged.
+- Rebuilt: custom PCB `firmware_ivt.bin` is now `13bc33a4…891c34f5`
+  (READMEs updated; boot header unchanged); Teensy 4.1 `firmware.hex` is
+  unchanged (`2677f1ee…532bf8e5`); `dev_teensy41` builds. Test P1's
+  2026-11-25 hash (`242274c7…`) is for the previous PCB image.
+
+## 2026-12-01: sponsor decision on S4.1 criterion 5 (documentation only)
+
+- The sponsor (Major Ross) says the hash tests and Axon's logging system
+  fulfil S4.1 criterion 5, the acquisition record. No acquisition record
+  will be built into the bridge.
+- `docs/SRS Test Case Status.docx`: S4.1 criterion 5 Blocked → Pass, on
+  the sponsor's decision. Criterion 3 stays Not run, with its evidence
+  updated. Test Plan item 9 and the summary updated: 92 items, 49 pass,
+  9 partial, 23 not run, 11 blocked.
+- New test recorded: current draw on the Teensy 4.1 (S3.2), peak 220 mA
+  during a transfer and idle 170 mA. `docs/TESTING.md` test log; SRS status
+  doc: S3.2 test cases 2 and 3 and criterion 1 Not run → Partial
+  (development board); criterion 2 (idle ≤ 50 mA) stays Blocked, with the
+  170 mA noted; a new "Tests on record" row; Test Plan item 7. Summary now
+  49 pass, 12 partial, 20 not run, 11 blocked.
+
 ## 2026-11-30: test reviewer recorded (documentation only)
 
 - Fredy Perez reviewed five tests: 2026-11-04 read-ahead, 2026-11-12 SRS

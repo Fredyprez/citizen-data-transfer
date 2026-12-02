@@ -30,12 +30,12 @@ details.
 |---|---|---|---|
 | Build environment | `field_pcb` | `field_teensy41` | `dev_teensy41` (also `dev_rwtest`, `custom_board_blink`, `native`) |
 | File to flash | `.pio\build\field_pcb\firmware_ivt.bin` | `.pio\build\field_teensy41\firmware.hex` | `.pio\build\dev_teensy41\firmware.hex` |
-| Image SHA-256 | `242274c76c70d08736d43d7fa772f520ff9de82823a97e95fc6ce7f39eb65922` | `2677f1eedba24998b1832fd9688894bd4d6352468d2d801593c8c656532bf8e5` | Not published (not a release) |
+| Image SHA-256 | `13bc33a4cbec73ef56205aab18109df2dbe85f5f36d8c3b0a8829d77891c34f5` | `2677f1eedba24998b1832fd9688894bd4d6352468d2d801593c8c656532bf8e5` | Not published (not a release) |
 | Flashed with | NXP MCUXpresso Secure Provisioning Tool (SPT) | PlatformIO Upload -> Teensy Loader, Program button | PlatformIO Upload -> Teensy Loader, Program button |
 | Version reported to the phone | 1.3 | 1.3 | 1.3d |
 | Drive port | USB-A | 5-pin host header + USB-A host cable | 5-pin host header + USB-A host cable |
 | Phone port | USB-C | micro-USB | micro-USB |
-| Status LED | Top LED, pad `GPIO_B1_08` | Orange LED, pin 13 | Orange LED, pin 13 |
+| Status LED | Middle LED, pad `GPIO_B1_09` | Orange LED, pin 13 | Orange LED, pin 13 |
 | Drive power cut on rejection | Host 5 V switch, `GPIO_EMC_40` | Teensy host power | Teensy host power |
 | Serial port and log | No | No | Yes, 115200 baud |
 | Visible on PC/phone with no drive | No | No | Yes, after 3 s (for the log) |

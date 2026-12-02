@@ -3,13 +3,13 @@
 #include "Adafruit_TinyUSB.h"
 
 #ifdef CUSTOM_PCB
-// Status LED on pad GPIO_B1_08 (DDD Pin Configurations), not a Teensy pin.
-// The Teensy core moves GPIO2 onto the fast GPIO7, so B1_08 = GPIO7 bit 24.
-// Assumes high = on.
-static constexpr uint32_t kLedBit = 1u << 24;
+// Status LED: the middle LED, pad GPIO_B1_09 (DDD Pin Configurations), not a
+// Teensy pin. The Teensy core moves GPIO2 onto the fast GPIO7, so B1_09 =
+// GPIO7 bit 25. Assumes high = on.
+static constexpr uint32_t kLedBit = 1u << 25;
 
 void led_begin(void) {
-  IOMUXC_SW_MUX_CTL_PAD_GPIO_B1_08 = 5; // ALT5 = GPIO
+  IOMUXC_SW_MUX_CTL_PAD_GPIO_B1_09 = 5; // ALT5 = GPIO
   GPIO7_GDIR |= kLedBit;
 }
 

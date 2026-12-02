@@ -341,4 +341,11 @@ the table below and a dated entry in the test log.
   (Teensy 4.1), iPhone 17e. Run by Samuel Luongo; reviewed by Fredy Perez.
   The gadget (a keyboard plus storage) was rejected. This replaces the
   2026-11-15 result, which wasn't written down.
+- **2026-12-01, current draw during a transfer (S3.2):** field release 1.3
+  (Teensy 4.1), assumed: the PCB hasn't been tested. USB power meter
+  between the phone and the bridge. **Peak 220 mA** during a transfer, below
+  the 250 mA limit. **Idle 170 mA** (drive in, no transfer), well above the
+  SRS idle limit of 50 mA; the firmware has no sleep mode. Not recorded: the
+  phone, the drive, the meter, executor and reviewer. On the development
+  board, so it doesn't stand for the PCB (test P12).
 

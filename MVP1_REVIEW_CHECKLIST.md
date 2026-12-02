@@ -18,7 +18,7 @@ repo, so none of those could be confirmed. They're marked open.
 - [x] **Fix the fail-open path for blocks over 512 bytes.** Fixed in 1.3 (2026-11-25): rejected before anything is read. *Not yet run on hardware.*
 - [ ] Security slide: threat model, and why the bridge is safer than a direct connection
 - [ ] Confirm Axon scanning with the sponsor; state it in the presentation
-- [ ] Decide on the acquisition record (S4.1 criterion 5) with the sponsor; implement it if needed. Nothing is in the firmware yet.
+- [x] **Decide on the acquisition record (S4.1 criterion 5) with the sponsor.** Decided 2026-12-01: the sponsor says the hash tests and Axon's logging system fulfil it. Nothing to build.
 - [x] **Test exFAT, a second phone, Android, and a USB-C drive through an adapter.**
   - Android and a second phone: Galaxy A16 5G, Fredy Perez (see "Android test results" below)
   - exFAT and the USB-C drive through an adapter: one test, since the exFAT drive is a USB-C drive. Samuel Luongo, 2026-11-27 (see "exFAT / USB-C drive test results" below).
@@ -35,7 +35,7 @@ repo, so none of those could be confirmed. They're marked open.
 - [ ] Use one summary slide instead of four
 - [ ] Expand the requirement wording
 - [ ] Fix the requirements table formatting (Brad)
-- [ ] Answer the logging question: S4.1 criterion 5, raised with the sponsor for Fla. Stat. 90.901
+- [~] Answer the logging question: S4.1 criterion 5. The sponsor's answer (2026-12-01): the hash tests and Axon's logging system fulfil it. Still to do: put it on the slides.
 
 ## Test plan
 - [~] Add S1.1 test case 5 (the rejection set) to slide 10, with results. All tests run and passed; the slide still needs updating.
@@ -84,7 +84,7 @@ repo, so none of those could be confirmed. They're marked open.
 - [ ] Confirm Kevin's hours are categorized correctly
 - [ ] Recategorize test work logged under code or productive expense
 
-**Summary: 8 done, 9 partly done, the rest open.** The three firmware fixes
+**Summary: 9 done, 10 partly done, the rest open.** The three firmware fixes
 still need a run on hardware before the final demo.
 
 ## Android test results (Fredy Perez)

@@ -3,6 +3,12 @@
 Full history and test log: the `Diagnostic Build 1.3d` folder (CHANGELOG.md,
 docs/TESTING.md).
 
+## 2026-12-01: custom PCB LED change in the shared source (no change here)
+
+- `src/board.cpp`: the custom PCB branch now uses the middle LED (pad
+  `GPIO_B1_09`). That code isn't built for the Teensy; `firmware.hex` is
+  unchanged (`2677f1ee…532bf8e5`, checked after rebuilding).
+
 ## 2026-11-29: library folder fixed (no firmware change)
 
 - `lib/lib/Adafruit_TinyUSB_Arduino` moved to `lib/Adafruit_TinyUSB_Arduino`.
