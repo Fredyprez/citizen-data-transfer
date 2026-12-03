@@ -2,13 +2,15 @@
 // callback, which starts the next read or decides. The parsing itself is in
 // fs_parse.cpp.
 //
-//   drive_check_begin()   block size 512, then read sector 0
+//   drive_check_begin()   block size 512 and not empty, then read sector 0
 //   sector0_read_cb()     FAT/exFAT boot sector here: check it, done.
 //                         Otherwise an MBR: check every entry, then
 //   partition_read_cb()   check each partition's boot sector in turn
 //
 // A failed read, GPT, a blank drive, or anything other than FAT/exFAT
-// rejects the drive.
+// rejects the drive. A drive that refuses a read by stalling never finishes
+// it (TinyUSB's host driver doesn't clear the stall), so drive_timeout_task()
+// rejects that drive after 20 s instead.
 //
 // TinyUSB ignores the completion callbacks' return value (msc_host.c), so
 // they all return true.

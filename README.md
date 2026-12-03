@@ -108,17 +108,20 @@ port at 134 baud, but only while it is connected.
 - **Unit tests** (drive-check parsing, on a PC): in `Diagnostic Build 1.3d`,
   run `pio test -e native`. Needs `g++` on the PATH (MSYS2). 12 of 12 passed
   on 2026-11-25.
-- **Test log, procedures and results:** `Diagnostic Build 1.3d\docs\TESTING.md`.
+- **Test log, procedures and results:** [TESTING.md](TESTING.md), next to
+  this README.
   It includes the PCB test procedure (tests P1-P13) and a results table.
 - **SRS status:** `Diagnostic Build 1.3d\docs\SRS Test Case Status.docx`.
 
-## Status (2026-11-26)
+## Status (2026-12-03)
+
+The software is complete.
 
 | Build | Status |
 |---|---|
-| Custom PCB field 1.3 | Builds; hash checked. **Not yet run on the PCB.** Field release 1.0 booted on the PCB on 2026-11-19. |
-| Teensy 4.1 field 1.3 | **Core functions pass on the iPhone 17e (2026-11-26):** drive shown, writes refused, read with matching hash, LED states, removal, rejection of the Pico HID+MSC gadget (double blink). Details: `TESTING.md`. |
-| Diagnostic 1.3d | Builds; unit tests pass. Not yet run on hardware. |
+| Custom PCB field 1.3 | **PCB tests P1–P12 pass (2026-12-01 to 2026-12-03):** boot, drive accepted, writes refused, 1 GB to the iPhone at 33.1 MB/s with matching hash, LED states, removal, the full S1.1 rejection set, every drive-check case (bad-drive gadget), the 20 s timeout, and current draw (220 mA peak). P13 (handling) is on hold. Details: `TESTING.md`. |
+| Teensy 4.1 field 1.3 | **Passes on the iPhone 17e (2026-11-26 to 2026-11-30):** drive shown, writes refused, all 10 dataset hashes match, exFAT and a USB-C drive, 32.6 MB/s, LED states, removal, the full S1.1 rejection set. Android (Galaxy A16 5G) also tested; that record doesn't name the board. Details: `TESTING.md`. |
+| Diagnostic 1.3d | Builds; unit tests pass. |
 
 ## Known limitations (all builds)
 

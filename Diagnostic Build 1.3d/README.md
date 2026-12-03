@@ -13,9 +13,10 @@ field releases are separate folders with no diagnostic code:
 | USB1 (rhport 0) | micro-USB | TinyUSB **device** | the phone/PC (and the serial log) |
 | USB2 (rhport 1) | 5-pin host header | TinyUSB **host** | the flash drive |
 
-**Status (2026-11-25):** builds; not yet tested on hardware. Same firmware
-behaviour as field release 1.3, plus the tools below. Test results so far:
-[docs/TESTING.md](docs/TESTING.md).
+**Status (2026-12-03):** builds; software complete. Same firmware
+behaviour as field release 1.3, plus the tools below. The field releases
+were tested on the Teensy 4.1 and the custom PCB:
+[TESTING.md](../TESTING.md) at the repository root.
 
 ## Builds
 
@@ -124,12 +125,16 @@ never in `src/`, so `src/` stays identical to the field releases'.
   and see in the SCSI record when the iPhone gives up.
 - Drive read responses aren't fully checked (a short read could pass);
   read errors reach the phone as "medium not present".
+- A drive that refuses a read by stalling (as most do) isn't rejected at
+  once: TinyUSB's host driver doesn't clear the stall, so the read never
+  finishes and the 20 s drive timeout rejects the drive instead
+  (2026-12-03, bad-drive gadget).
 - Adafruit's test VID/PID (`0x239A`/`0xCAFE`); no secure boot.
 
 ## More documents
 
 [CHANGELOG.md](CHANGELOG.md), [REFERENCES.md](REFERENCES.md),
-[docs/TESTING.md](docs/TESTING.md), [docs/BRINGUP.md](docs/BRINGUP.md),
+[TESTING.md](../TESTING.md) (repository root), [docs/BRINGUP.md](docs/BRINGUP.md),
 [docs/TINYUSB-PORT.md](docs/TINYUSB-PORT.md).
 
 ## Licenses

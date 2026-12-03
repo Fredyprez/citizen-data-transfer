@@ -1,5 +1,39 @@
 # Changelog
 
+## 2026-12-03: TESTING.md moved to the repository root (documentation only)
+
+- `docs/TESTING.md` → `TESTING.md` at the repository root, next to the
+  overall README, since it covers all three builds. Moved with `git mv`.
+  References updated in all four READMEs and both field CHANGELOG headers.
+  Older CHANGELOG entries keep the old path.
+
+## 2026-12-03: READMEs and docs brought up to date (documentation only)
+
+- Status sections in all four READMEs: software complete; PCB tests P1–P12
+  pass, P13 on hold; the Teensy results. Removed "not yet tested on
+  hardware".
+- `README.md` (this folder), known gaps: an unreadable drive is rejected by
+  the 20 s timeout, not at once.
+- `docs/TESTING.md`: 2026-12-03 results summary; P1 re-checked against the
+  current image (`13bc33a4…`); a README reference fixed.
+- `docs/BRINGUP.md`: status note (bring-up complete, W25Q16DV, fuse burned).
+
+## 2026-12-03: comments brought up to date (no firmware change)
+
+Comment-only review of all three folders. Rebuilt: custom PCB
+`firmware_ivt.bin` still `13bc33a4…891c34f5`, Teensy 4.1 `firmware.hex`
+still `2677f1ee…532bf8e5`; `dev_teensy41` builds.
+
+- `src/drive_check.cpp`: a drive that refuses a read by stalling is
+  rejected by the 20 s timeout, not at once (2026-12-03 gadget finding);
+  `drive_check_begin()` also checks the drive isn't empty.
+- `src/main.cpp`, `src/passthrough.cpp`: README references no longer name
+  a heading that only the Diagnostic Build's README has.
+- `lib/.../tusb_config_teensy4.h`: the 256-byte configuration descriptor
+  limit is now explained where it is set.
+- `Field Release 1.3 (custom PCB)/platformio.ini`: status LED is
+  `GPIO_B1_09`, not `GPIO_B1_08`.
+
 ## 2026-12-03: bad-drive gadget results on the custom PCB (documentation only)
 
 - `docs/TESTING.md`: P9 and P11 results from the bad-drive gadget

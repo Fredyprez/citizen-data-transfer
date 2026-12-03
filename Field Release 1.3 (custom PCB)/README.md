@@ -20,7 +20,7 @@ firmware fix must be made in all three.
 | Build environment | `field_pcb` |
 | **File to flash** | **`.pio\build\field_pcb\firmware_ivt.bin`** |
 | Image SHA-256 | `13bc33a4cbec73ef56205aab18109df2dbe85f5f36d8c3b0a8829d77891c34f5` |
-| Status | Builds. **Not yet tested on hardware.** Same behaviour as 1.0 (booted on the PCB, 2026-11-19) plus two fixes: drives with blocks other than 512 bytes are rejected, and a drive that stops answering is rejected after 20 s. |
+| Status | **Tested on the PCB, 2026-12-01 to 2026-12-03:** tests P1–P12 pass, P13 (handling) is on hold (`TESTING.md` at the repository root). Software complete. |
 
 ## What it does
 

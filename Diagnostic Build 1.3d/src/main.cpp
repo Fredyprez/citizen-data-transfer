@@ -3,7 +3,7 @@
 // device port (USB1) and sees the drive's files read-only. The phone only
 // ever talks to the bridge, never to the drive.
 //
-// Modules (README "Code map"):
+// Modules (README, code section):
 //   host_side     the flash drive (USB2): accepts mass storage only,
 //                 identifies the drive, owns its state and rejection
 //   drive_check   the checks before the phone sees the drive

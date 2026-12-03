@@ -20,7 +20,7 @@ firmware fix must be made in all three.
 | Build environment | `field_teensy41` |
 | **File to flash** | **`.pio\build\field_teensy41\firmware.hex`** |
 | Image SHA-256 | `2677f1eedba24998b1832fd9688894bd4d6352468d2d801593c8c656532bf8e5` |
-| Status | Builds. **Not yet tested on hardware.** Same behaviour as 1.1 plus a code reorganization; 1.1 added two fixes: drives with blocks other than 512 bytes are rejected, and a drive that stops answering is rejected after 20 s. |
+| Status | **Tested, 2026-11-26 to 2026-11-30:** passes on the iPhone 17e, including the full S1.1 rejection set (`TESTING.md` at the repository root). Software complete. |
 
 ## What it does
 

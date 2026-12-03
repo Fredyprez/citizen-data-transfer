@@ -3,6 +3,13 @@
 Moved from the README on 2026-11-25. To flash the bridge firmware itself
 onto the PCB, see the README, "Flashing" → "Custom PCB".
 
+**Status (2026-12-03): bring-up is complete; this page is the record of
+how it was done.** Since it was written, the flash chip changed from the
+BY25Q16 to the W25Q16DV (DDD v2.1), `BT_FUSE_SEL` was burned (2026-11-19),
+and the bridge firmware itself runs on the PCB (field release 1.3, flashed
+as in `Field Release 1.3 (custom PCB)/README.md`). Notes below about the
+BY25Q16, "no fuses yet" and untried steps describe the state at the time.
+
 `env:custom_board_blink` builds a tiny test program
 (`bringup/blink/blink.cpp`) for the team's custom RT1062 board. It is not
 the bridge firmware. It blinks the top LED (pad `GPIO_B1_08`) and the middle

@@ -3,7 +3,7 @@
 // Every READ(10) from the phone/PC is served from the flash drive, read
 // ahead in 16 KB pieces: the drive reads the next piece while the current
 // one goes to the phone. The phone still parses the drive's own file system
-// (README "Known gaps"). Nothing is ever written to the drive.
+// (README, known limitations). Nothing is ever written to the drive.
 #include <Arduino.h>
 #include "Adafruit_TinyUSB.h"
 #include "addons.h"

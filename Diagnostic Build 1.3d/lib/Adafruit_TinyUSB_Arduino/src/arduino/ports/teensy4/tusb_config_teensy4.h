@@ -80,6 +80,10 @@
 #endif
 #define CFG_TUH_MAX_SPEED OPT_MODE_HIGH_SPEED
 
+// Largest configuration descriptor TinyUSB will set up. Plain drives are
+// about 32-85 bytes; a larger (composite) device is never set up, so it
+// never reaches the phone, but it isn't formally rejected either: its power
+// stays on. Accepted limitation (README, 2026-12-02).
 #define CFG_TUH_ENUMERATION_BUFSIZE 256
 
 // Hub support off by default: one device on the host port only. Fewer

@@ -1,14 +1,29 @@
 # Testing
 
-Moved from the README on 2026-11-25: how to test the bridge, the results so
-far, and the dated test log. Unit tests for the drive checks' parsing run
-on a PC: `pio test -e native` (README, "Open, build, test").
+How to test the bridge, the results, and the dated test log, for all three
+builds. Moved from the Diagnostic Build's README on 2026-11-25, and from
+`Diagnostic Build 1.3d/docs/` to the repository root on 2026-12-03. Unit
+tests for the drive checks' parsing run on a PC: `pio test -e native` in
+`Diagnostic Build 1.3d` (its README, "Builds"). Where an entry below says
+"README" without a folder, it means the README of the build being tested.
 
 Environment names changed on 2026-11-25: `teensy41_tinyusb` is now
 `dev_teensy41`, `teensy41_tinyusb_rwtest` is now `dev_rwtest`. Entries below
 dated before then use the old names.
 
 ## Results summary
+
+**Status (2026-12-03): software complete.** Field release 1.3 tested on
+the custom PCB (results table under "Test procedure (custom PCB, field
+release 1.3)", and the test log's last entries).
+- P1–P12 pass: boot, drive accepted, writes refused, dataset hashes
+  (Teensy run, single hash on the PCB), 1 GB to the iPhone at 33.1 MB/s
+  with matching hash, LED states, removal, power cut, the 20 s timeout and
+  current draw (220 mA peak).
+- The full S1.1 rejection set is rejected on the PCB, plus every
+  drive-check case, using the bad-drive gadget.
+- P13 (handling) is on hold. Reviewers for the PCB tests are still to be
+  recorded.
 
 **Status (2026-11-29):** field release 1.3 tested on the Teensy 4.1 (test
 log, last three entries).
@@ -24,7 +39,7 @@ log, last three entries).
 custom PCB booted field release 1.0 on 2026-11-19; nothing beyond booting
 is recorded on the PCB. The PCB tests to run next, with a results table:
 "Test procedure (custom PCB, field release 1.3)" below. SRS status:
-`SRS Test Case Status.docx`.
+`Diagnostic Build 1.3d/docs/SRS Test Case Status.docx`.
 
 **Status (2026-09-30): read-only passthrough bridge working on hardware.**
 With a flash drive in the Teensy 4.1's host port, the drive's files appear on
@@ -135,7 +150,7 @@ the table below and a dated entry in the test log.
 
 | ID | Date | Phone / PC | Drive | Result | Notes | Run by | Reviewed by |
 |---|---|---|---|---|---|---|---|
-| P1 | 2026-11-25 | — | — | Pass | `242274c7…eb65922`, matches the README (image built 2026-11-25 17:51) | Claude Code, for Samuel Luongo | Samuel Luongo |
+| P1 | 2026-12-03 | — | — | Pass | `13bc33a4…891c34f5` (current image, middle LED), matches the README. The 2026-11-25 result (`242274c7…eb65922`) was for the previous image. | Claude Code, for Samuel Luongo | |
 | P2 | 2026-12-02 | Not recorded | — | Pass | | Samuel Luongo | |
 | P3 | 2026-12-02 | Not recorded | Not recorded | Pass | | Samuel Luongo | |
 | P4 | 2026-12-02 | Not recorded | Not recorded | Pass | | Samuel Luongo | |

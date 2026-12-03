@@ -1,7 +1,13 @@
 # Changelog
 
-Full history and test log: the `Diagnostic Build 1.3d` folder (CHANGELOG.md,
-docs/TESTING.md).
+Full history: the `Diagnostic Build 1.3d` folder's CHANGELOG.md. Test log:
+`TESTING.md` at the repository root.
+
+## 2026-12-03: comments brought up to date (no firmware change)
+
+- Comment-only edits in `src/drive_check.cpp`, `src/main.cpp`,
+  `src/passthrough.cpp` and `tusb_config_teensy4.h`. Rebuilt:
+  `firmware.hex` unchanged (`2677f1ee…532bf8e5`).
 
 ## 2026-12-02: 256-byte configuration descriptor limit logged (README only)
 
