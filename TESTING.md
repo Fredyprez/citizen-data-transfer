@@ -22,6 +22,7 @@ release 1.3)", and the test log's last entries).
   current draw (220 mA peak).
 - The full S1.1 rejection set is rejected on the PCB, plus every
   drive-check case, using the bad-drive gadget.
+- Weight (S3.1): 18.8 g fully assembled, under the 20 g limit.
 - P13 (handling) is on hold. Reviewers for the PCB tests are still to be
   recorded.
 
@@ -325,7 +326,8 @@ the table below and a dated entry in the test log.
 - **Android, Samsung Galaxy A16 5G (date not recorded, before
   2026-11-29):** run by Fredy Perez; reviewed by Isaac Dube (recorded
   2026-11-30); PNY FAT32 "ESD-USB" drive. Firmware
-  and Android version not recorded.
+  and Android version aren't copied here; Fredy Perez's documentation for
+  this test is accepted as complete (team decision, 2026-12-03).
   - The drive appeared in Files in 4 s. OTG didn't need to be turned on.
   - SHA-256 of files copied to the phone and uploaded to Axon matched.
   - No writes and no file modifications were allowed.
@@ -420,4 +422,13 @@ the table below and a dated entry in the test log.
     checks") is still met, 20 s later. Most real drives stall on a read
     error, so an unreadable drive is caught by the timeout in practice.
   - `r10_stall` is the method for P11, which was undecided.
+- **2026-12-03, weight (S3.1):** the complete device, custom PCB in its
+  enclosure with the adapter (full implementation), weighed **18.8 g**,
+  under the 20 g limit, on the USF mechanical lab's scale (assumed
+  calibrated). Weighed by Samuel Luongo; reviewed by Lucas.
+- **2026-12-03, setup time and enclosure (S3.3 criteria 1 and 3):**
+  custom PCB in its enclosure. Files accessible in about **36.24 s**
+  from connecting (limit 60 s). The enclosure leaves both USB ports
+  exposed and usable. Timed by Samuel Luongo; reviewer to be recorded.
+  The phone isn't recorded.
 

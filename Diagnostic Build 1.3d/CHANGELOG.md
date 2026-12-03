@@ -1,5 +1,56 @@
 # Changelog
 
+## 2026-12-03: S3.3 setup time and enclosure (documentation only)
+
+- `docs/SRS Test Case Status.docx`: S3.3 criterion 1 pass (files
+  accessible in about 36.24 s, limit 60 s) and criterion 3 pass (the
+  enclosure leaves both USB ports usable); test plan item 8 note. Counts
+  now 75 pass, 3 partial, 8 not run, 6 blocked.
+- `TESTING.md`: test log entry.
+
+## 2026-12-03: S4.1 complete, USB-C on the PCB, stale text (documentation only)
+
+`docs/SRS Test Case Status.docx`:
+- S4.1 criteria 1, 2 and 4: pass. exFAT was tested on the iPhone 17e
+  (2026-11-27, 2026-11-29); the team accepts Fredy Perez's documentation
+  set for the Android test. All S4.1 criteria now pass.
+- S1.4 test case 1 and criterion 1: pass, over the custom PCB's USB-C port
+  (P2–P6).
+- S4.2 criterion 4: rejection also recorded on the PCB (P9); still partial
+  (no approved SRS state table).
+- Test plan items 1 and 9: pass. Subtitle, summary, gaps, hardware note,
+  "tests that can be run next" and the Android note brought up to date;
+  `docs/TESTING.md` references now `TESTING.md`.
+- Counts now 73 pass, 4 partial, 8 not run, 7 blocked.
+
+`TESTING.md`: the Android entry notes that Fredy Perez's documentation is
+accepted as complete.
+
+## 2026-12-03: sourcing, layout review and acquisition record (documentation only)
+
+`docs/SRS Test Case Status.docx`:
+- S1.2 test case 4 and all of S2.1: pass. Sourcing is covered in the
+  team's separate sourcing documentation (not in this repository); the
+  sponsor cleared the team on Fla. Stat. § 287.138 compliance.
+- S2.2 test cases 1–3: pass, the PCB layout was reviewed. Test case 5 and
+  criterion 4 stay not run: fine details (measured impedance, USB timing
+  and signal quality) can't be tested with the equipment and time
+  available; no further action planned.
+- S4.1 criterion 3: pass, confirmed with the sponsor (Axon's logging is
+  the acquisition record).
+- Test plan items 3 (pass) and 4 (partial). Counts now 68 pass, 9
+  partial, 8 not run, 7 blocked.
+
+## 2026-12-03: device weight recorded (documentation only)
+
+- S3.1: the complete device (custom PCB in its enclosure with the adapter)
+  weighs 18.8 g, under the 20 g limit. Weighed by Samuel Luongo; reviewed
+  by Lucas. Recorded in `TESTING.md` (results summary, test log) and
+  `docs/SRS Test Case Status.docx`: S3.1 test cases 1–3 and the
+  criterion pass (USF mechanical lab scale, assumed calibrated); test plan
+  item 6 pass; a tests-on-record row added. Counts now 56 pass, 9
+  partial, 20 not run, 7 blocked.
+
 ## 2026-12-03: TESTING.md moved to the repository root (documentation only)
 
 - `docs/TESTING.md` → `TESTING.md` at the repository root, next to the
