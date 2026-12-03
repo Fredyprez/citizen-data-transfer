@@ -127,7 +127,7 @@ the table below and a dated entry in the test log.
 | P8 | Removal | Unplug the drive during idle; time it until it disappears. Plug it back in. | Drive disappears from Files/PC; slow blink. Comes back on reinsertion with no replug of the bridge. | S1.1 |
 | P9 | Rejections | For each drive to be rejected: power-cycle the bridge, plug it in, wait 25 s | Double blink; nothing appears on the phone; **0 V** on the USB-A port; stays until the bridge is unplugged | S4.2 AC4 |
 | P10 | Host 5 V switch | Measure USB-A 5 V with the PNY drive in (P3) and after a P9 rejection | About 5 V accepted, about 0 V rejected | — |
-| P11 | Drive timeout (20 s) | **Method not decided.** Needs a drive that stops answering on demand. | Double blink about 20 s after it stops answering | — |
+| P11 | Drive timeout (20 s) | Bad-drive gadget (`Downloads\bad-drive-gadget`), build `r10_stall`: a storage-only RP2350-Zero that never answers a read. Plug it in, time it. | Double blink about 20 s after it stops answering | S1.1 C4 |
 | P12 | Current | USB-C power meter between phone and bridge: idle with the drive in, and peak during P6 | Peak < 250 mA | S3.2 |
 | P13 | Handling | SRS S3.3: during a long copy, lift 20 cm, rotate 90° each way, set down; 10 times; then compare hashes | No disconnect; hashes match | S3.3 |
 
@@ -136,23 +136,32 @@ the table below and a dated entry in the test log.
 | ID | Date | Phone / PC | Drive | Result | Notes | Run by | Reviewed by |
 |---|---|---|---|---|---|---|---|
 | P1 | 2026-11-25 | — | — | Pass | `242274c7…eb65922`, matches the README (image built 2026-11-25 17:51) | Claude Code, for Samuel Luongo | Samuel Luongo |
-| P2 | | | | Not run | | | |
-| P3 | | | | Not run | | | |
-| P4 | | | | Not run | | | |
-| P5 | | | | Not run | | | |
-| P6 | | | | Not run | | | |
-| P7 | | | | Not run | | | |
-| P8 | | | | Not run | | | |
-| P9 GPT | | | | Not run | | | |
-| P9 NTFS | | | | Not run | | | |
-| P9 blank | | | | Not run | | | |
-| P9 damaged boot sector | | | | Not run | | | |
-| P9 HID+MSC gadget | | | | Not run | | | |
-| P9 4K blocks | | | | Not run | Only if such a drive is found | | |
-| P10 | | | | Not run | | | |
-| P11 | | | | Not run | Method not decided | | |
+| P2 | 2026-12-02 | Not recorded | — | Pass | | Samuel Luongo | |
+| P3 | 2026-12-02 | Not recorded | Not recorded | Pass | | Samuel Luongo | |
+| P4 | 2026-12-02 | Not recorded | Not recorded | Pass | | Samuel Luongo | |
+| P5 | — | iPhone 17e | PNY "ESD-USB" `TestDataset\` | Pass | Run to completion on the Teensy 4.1 development board (10 of 10 hashes, 2026-11-12 and 2026-11-29). The software is the same for the PCB, so a single hash is acceptable for P5 on the custom PCB to prove functionality. | Samuel Luongo | |
+| P6 | Not recorded | iPhone | PNY "ESD-USB" `1GB.bin` | Pass | 1,000,000,000 bytes copied to the iPhone in about 30.17 s = **33.1 MB/s** (limit ≥ 20 MB/s). SHA-256 of the copy starts `a1f08a6fd9afad`, matching the reference `A1F08A6F…B81524F0`. | Samuel Luongo | |
+| P7 | 2026-12-02 | Not recorded | Not recorded | Pass | | Samuel Luongo | |
+| P8 | 2026-12-02 | Not recorded | Not recorded | Pass | | Samuel Luongo | |
+| P9 control | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `ok_superfloppy` | Pass | Accepted: the drive appeared on the device. Shows the gadget works through the bridge. | Samuel Luongo | |
+| P9 GPT | Not recorded (by 2026-12-03) | Not recorded | Real GPT drive | Pass | Rejected. | Samuel Luongo | |
+| P9 NTFS | Not recorded (by 2026-12-03) | Not recorded | Real NTFS drive | Pass | Rejected. | Samuel Luongo | |
+| P9 GPT (gadget) | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r6_gpt` | Pass | Rejected. Gadget stand-in (MBR entry type 0xEE), not a real GPT drive. | Samuel Luongo | |
+| P9 NTFS (gadget) | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r9b_not_fat` | Pass | Rejected at once. Gadget stand-in (partition boot sector labelled NTFS), not a real NTFS drive. | Samuel Luongo | |
+| P9 blank | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r4_no_signature` | Pass | Rejected at once. Sector 0 all zeros, no `55 AA`. | Samuel Luongo | |
+| P9 damaged boot sector | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r5_bad_superfloppy` | Pass | Rejected at once. FAT12 boot sector with no partition table, claiming 1000 sectors on a 64-sector drive. | Samuel Luongo | |
+| P9 HID+MSC gadget | 2026-12-02 | Not recorded | Pico HID+MSC test gadget | Pass | Rejected. | Samuel Luongo | |
+| P9 keyboard | 2026-12-02 | Not recorded | USB keyboard | Pass | Rejected. | Samuel Luongo | |
+| P9 network adapter | 2026-12-02 | Not recorded | USB network adapter | Pass | Rejected. | Samuel Luongo | |
+| P9 4K blocks | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r2_block_4096` | Pass | Rejected at once. Reports 4096-byte blocks. | Samuel Luongo | |
+| P9 sector 0 unreadable | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r3_sector0_read_fails` | Pass | Rejected after about 20 s, by the drive timeout (see the test log). Not shown on the device meanwhile. | Samuel Luongo | |
+| P9 partition past the end | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r7_past_end` | Pass | Rejected at once. | Samuel Luongo | |
+| P9 no partitions | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r8_no_partitions` | Pass | Rejected at once. MBR with `55 AA` and an empty table. | Samuel Luongo | |
+| P9 partition unreadable | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r9a_partition_read_fails` | Pass | Rejected after about 20 s, by the drive timeout (see the test log). | Samuel Luongo | |
+| P10 | 2026-12-02 | Not recorded | Not recorded | Pass | Checked visually, not with a meter: an accepted drive runs (5 V present); a rejected device loses power at once (2026-12-03 gadget LED). | Samuel Luongo | |
+| P11 | 2026-12-03 | iPhone 17e, iPad (A16) | Bad-drive gadget `r10_stall` | Pass | Rejected after about 20 s. The gadget never answers a read. | Samuel Luongo | |
 | P12 | 2026-12-01 | Not recorded | Not recorded | Pass | Peak 220 mA during a transfer (limit 250 mA); idle 170 mA. Firmware image, meter and reviewer not recorded. | Not recorded | |
-| P13 | | | | Not run | | | |
+| P13 | | | | On hold | | | |
 
 
 ## Test log
@@ -348,4 +357,52 @@ the table below and a dated entry in the test log.
   transfer), above the SRS idle limit of 50 mA; the firmware has no sleep
   mode. Not recorded: the firmware image, the phone, the drive, the meter,
   executor and reviewer.
+- **2026-12-02, custom PCB functional tests (P2, P3, P4, P7, P8, P10):**
+  field release 1.3 (custom PCB). Run by Samuel Luongo; reviewer to be
+  recorded. All passed: boot with no drive (P2), a drive accepted (P3),
+  write attempts refused (P4), the LED during a transfer (P7), drive
+  removal and reinsertion (P8), and the drive port's power (P10, judged
+  visually). The phone, drive and timings aren't written down. P4's
+  before/after comparison of file times and raw data isn't recorded.
+- **P6, 1 GB copy to the iPhone (custom PCB):** run by Samuel Luongo;
+  date not recorded. `1GB.bin` copied in about 30.17 s = 33.1 MB/s; the
+  copy's SHA-256 starts `a1f08a6fd9afad`, matching the reference. Faster
+  than the Teensy's 32.6 MB/s (2026-11-29). P13 (handling) is on hold.
+  P5 was run to completion on the Teensy 4.1 development board; the
+  software is the same for the PCB, so a single hash is acceptable for P5
+  on the custom PCB to prove functionality.
+- **2026-12-02 and 2026-12-03, S1.1 rejection set on the custom PCB (P9):**
+  field release 1.3 (custom PCB). Run by Samuel Luongo; reviewer to be
+  recorded. Rejected: the Pico HID+MSC gadget, a USB keyboard and a USB
+  network adapter (2026-12-02), and real GPT and NTFS drives (date not
+  recorded, by 2026-12-03). Phone not recorded. The corrupted-boot-sector
+  case was covered by the bad-drive gadget (next entry).
+- **2026-12-03, bad-drive gadget on the custom PCB (P9, P11):** field
+  release 1.3 (custom PCB), iPhone 17e and iPad (A16). Run by Samuel
+  Luongo; reviewer to be recorded. Firmware: the current release image,
+  `13bc33a4…891c34f5`. Power cut checked visually instead of with a meter:
+  at each rejection the gadget's own LED went off immediately, showing its
+  5 V had been removed.
+  - The gadget is a Waveshare RP2350-Zero running
+    `Downloads\bad-drive-gadget`: a storage-only fake drive (64-sector RAM
+    disk, no keyboard or serial port) with one build per drive check. Each
+    build breaks one check on purpose.
+  - Control: `ok_superfloppy` (valid FAT12, no partition table) was
+    accepted and appeared on the device.
+  - Rejected at once: `r2_block_4096` (4096-byte blocks), `r4_no_signature`
+    (blank sector 0), `r5_bad_superfloppy` (FAT12 claiming more sectors
+    than the drive), `r6_gpt` (MBR entry 0xEE), `r7_past_end` (partition
+    past the end), `r8_no_partitions` (empty MBR), `r9b_not_fat`
+    (partition labelled NTFS).
+  - Rejected after about 20 s: `r3_sector0_read_fails`,
+    `r9a_partition_read_fails` and `r10_stall`. None appeared on the
+    device while waiting.
+  - Finding: a drive that refuses a read does so by stalling the endpoint.
+    TinyUSB's host MSC driver (`msc_host.c`, data stage) doesn't clear
+    the stall, so the read never completes and the drive checks can't
+    reject it at once ("sector 0 read failed"). The 20 s drive timeout
+    rejects it instead, so S1.1 constraint 4 ("cannot be read during the
+    checks") is still met, 20 s later. Most real drives stall on a read
+    error, so an unreadable drive is caught by the timeout in practice.
+  - `r10_stall` is the method for P11, which was undecided.
 

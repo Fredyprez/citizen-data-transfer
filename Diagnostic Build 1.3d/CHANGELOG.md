@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-03: bad-drive gadget results on the custom PCB (documentation only)
+
+- `docs/TESTING.md`: P9 and P11 results from the bad-drive gadget
+  (`Downloads\bad-drive-gadget`, a storage-only RP2350-Zero fake drive with
+  one build per drive check), custom PCB, iPhone 17e and iPad (A16), run by
+  Samuel Luongo, reviewer to be recorded. Control accepted; ten scenarios
+  rejected (seven at once, three by the 20 s drive timeout). P11's method
+  is now the gadget's `r10_stall` build. New P9 rows for the 4096-byte,
+  unreadable-sector, partition-past-the-end, no-partitions and
+  unreadable-partition cases. Test log entry, including the finding that
+  TinyUSB's host driver doesn't clear an endpoint stall, so unreadable
+  drives are caught by the timeout rather than at once.
+- `docs/SRS Test Case Status.docx`: new "Tests on record" row. No status
+  changes.
+- S1.1 rejection set on the custom PCB, run by Samuel Luongo: Pico HID+MSC
+  gadget, USB keyboard and USB network adapter (2026-12-02), real GPT and
+  NTFS drives (date not recorded), all rejected. P9 rows added (the gadget
+  GPT/NTFS rows are now labelled "(gadget)"), a test log entry, and a
+  "Tests on record" row. Reviewer to be recorded.
+- Custom PCB P2, P3, P4, P7, P8 and P10 recorded as Pass (2026-12-02,
+  Samuel Luongo); P6 Pass (1 GB to the iPhone in about 30.17 s = 33.1 MB/s,
+  hash matches); P5 run to completion on the Teensy 4.1 development board, with
+  a single hash accepted on the PCB (same software); P13 on hold.
+
 ## 2026-12-02: 256-byte configuration descriptor limit logged (documentation only)
 
 - Known limitations in all four READMEs: a device with a configuration
