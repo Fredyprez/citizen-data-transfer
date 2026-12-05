@@ -20,7 +20,7 @@ firmware fix must be made in all three.
 | Build environment | `field_teensy41` |
 | **File to flash** | **`.pio\build\field_teensy41\firmware.hex`** |
 | Image SHA-256 | `2677f1eedba24998b1832fd9688894bd4d6352468d2d801593c8c656532bf8e5` |
-| Status | **Tested, 2026-11-26 to 2026-11-30:** passes on the iPhone 17e, including the full S1.1 rejection set. Software complete. |
+| Status | **Tested, 2026-11-26 to 2026-11-30:** passes on the iPhone 17e, including the full S1.1 rejection set. Android (Galaxy A16 5G) tested on the Teensy 4.1 on 2026-11-18, before release 1.3: drive shown, writes refused, hashes match. Software complete. |
 
 ## What it does
 
@@ -54,7 +54,7 @@ firmware fix must be made in all three.
 | Off | No power, or the firmware isn't running |
 | Solid, from power-up, with no drive | Stuck in USB start-up |
 | Slow blink (1 s) | Running, no drive |
-| Solid | Drive accepted and idle |
+| Solid | Drive plugged in: being checked (up to 20 s), or accepted and idle. A drive that fails the checks then switches to the double blink. |
 | Fast blink | Phone reading the drive |
 | Double blink | Drive **rejected**: unplug the bridge to reset |
 
@@ -128,6 +128,12 @@ Program button.
   or the evidence.
 - The 20 s drive timeout assumes the phone waits 30 s for each command, as
   Linux/Android and macOS do. The iPhone's own timeout hasn't been measured.
+- A read the drive reports as successful isn't checked for length. A faulty
+  or malicious drive that sends fewer bytes than asked but reports success
+  has the rest filled from the read-ahead buffer's leftover data: an earlier
+  read of this drive, or of a drive plugged in earlier without unplugging
+  the bridge. The phone sees a successful copy. Normal drives don't do this,
+  and nothing is ever written to the drive. Accepted (2026-12-05).
 - The USB vendor/product ID is still Adafruit's test ID (`0x239A`/`0xCAFE`).
 - Anyone with the board can reflash it with the Program button.
 

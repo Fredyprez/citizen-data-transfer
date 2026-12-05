@@ -83,7 +83,7 @@ double-blinks until the bridge is unplugged.
 | Solid from power-up, no drive | Stuck in USB start-up |
 | Slow blink (1 s) | Running, no drive |
 | Fast blink | Data being read (or the speed test) |
-| Solid | Drive accepted and idle |
+| Solid | Drive plugged in: being checked (up to 20 s), or accepted and idle. A drive that fails the checks then switches to the double blink. |
 | Double blink | Drive **rejected**: unplug the bridge to reset |
 
 ## Code map
@@ -110,7 +110,11 @@ double-blinks until the bridge is unplugged.
 **Keeping the three folders in step.** This folder and the two field
 release folders hold separate copies of `src/` and `lib/`. A fix to the
 firmware must be made in all three. Diagnostic code goes in `diag/` only,
-never in `src/`, so `src/` stays identical to the field releases'.
+never in `src/`, so `src/` stays identical to the field releases' (the
+custom PCB adds only `src/spt_vectors.c`, its flash layout). This folder's
+`lib/` differs by design: TinyUSB's `msc_device.c`/`.h` here add the SCSI
+trace hook (`CFG_TUD_MSC_TRACE`, marked `TEENSY4 PORT`), which the field
+releases leave out. Keep that hook when copying a TinyUSB fix in.
 
 ## Known gaps
 
@@ -126,8 +130,12 @@ never in `src/`, so `src/` stays identical to the field releases'.
 - The iPhone's own command timeout hasn't been measured (the 20 s drive
   timeout assumes 30 s). To measure it, delay the RAM test disk's read reply
   and see in the SCSI record when the iPhone gives up.
-- Drive read responses aren't fully checked (a short read could pass);
-  read errors reach the phone as "medium not present".
+- A read the drive reports as successful isn't checked for length (all
+  three builds: the code is in the shared `src/passthrough.cpp` and
+  TinyUSB's `msc_host.c`). A short read reported as successful is filled
+  from the read-ahead buffer's leftover data, which can come from a drive
+  plugged in earlier without unplugging the bridge. Accepted (2026-12-05).
+  Read errors the drive does report reach the phone as "medium not present".
 - A drive that refuses a read by stalling (as most do) isn't rejected at
   once: TinyUSB's host driver doesn't clear the stall, so the read never
   finishes and the 20 s drive timeout rejects the drive instead

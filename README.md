@@ -63,7 +63,7 @@ each. The Diagnostic Build only adds its tools from `diag/`.
 | Off | No power, or the firmware isn't running |
 | Solid from power-up, no drive | Stuck in USB start-up |
 | Slow blink (1 s) | Running, no drive |
-| Solid | Drive accepted and idle |
+| Solid | Drive plugged in: being checked (up to 20 s), or accepted and idle. A drive that fails the checks then switches to the double blink. |
 | Fast blink | Phone reading the drive |
 | Double blink | Drive **rejected**: unplug the bridge to reset |
 
@@ -107,7 +107,13 @@ port at 134 baud, but only while it is connected.
 ## Keeping the three in step
 
 - **A firmware fix must be made in all three folders.** Their `src/` and
-  `lib/` are separate copies, and should stay identical.
+  `lib/` are separate copies:
+  - `src/` is identical in all three, except that the custom PCB adds
+    `src/spt_vectors.c` (its flash layout).
+  - `lib/` is identical in the two field releases. The Diagnostic Build's
+    copy differs by design: TinyUSB's `msc_device.c`/`.h` add the SCSI trace
+    hook (`CFG_TUD_MSC_TRACE`), which the field releases leave out. Keep it
+    when copying a TinyUSB fix into the Diagnostic Build.
 - Diagnostic code goes only in `Diagnostic Build 1.3d\diag\`, never in
   `src/`. The field releases must contain no diagnostic code.
 - After a change, rebuild both field releases, update the hash in their
@@ -128,7 +134,7 @@ The software is complete.
 | Build | Status |
 |---|---|
 | Custom PCB field 1.3 | **PCB tests P1–P12 pass (2026-12-01 to 2026-12-03):** boot, drive accepted, writes refused, 1 GB to the iPhone at 33.1 MB/s with matching hash, LED states, removal, the full S1.1 rejection set, every drive-check case (bad-drive gadget), the 20 s timeout, and current draw (220 mA peak). P13 (handling) is on hold. |
-| Teensy 4.1 field 1.3 | **Passes on the iPhone 17e (2026-11-26 to 2026-11-30):** drive shown, writes refused, all 10 dataset hashes match, exFAT and a USB-C drive, 32.6 MB/s, LED states, removal, the full S1.1 rejection set. Android (Galaxy A16 5G) also tested; that record doesn't name the board. |
+| Teensy 4.1 field 1.3 | **Passes on the iPhone 17e (2026-11-26 to 2026-11-30):** drive shown, writes refused, all 10 dataset hashes match, exFAT and a USB-C drive, 32.6 MB/s, LED states, removal, the full S1.1 rejection set. Android (Galaxy A16 5G) also tested on the Teensy 4.1 (2026-11-18, before release 1.3): drive shown, writes refused, hashes match. |
 | Diagnostic 1.3d | Builds; unit tests pass. |
 
 ## Known limitations (all builds)
@@ -147,6 +153,12 @@ The software is complete.
   or the evidence.
 - The 20 s drive timeout assumes the phone waits 30 s per command. The
   iPhone's own timeout hasn't been measured.
+- A read the drive reports as successful isn't checked for length. A faulty
+  or malicious drive that sends fewer bytes than asked but reports success
+  has the rest filled from the read-ahead buffer's leftover data: an earlier
+  read of this drive, or of a drive plugged in earlier without unplugging
+  the bridge. The phone sees a successful copy. Normal drives don't do this,
+  and nothing is ever written to the drive. Accepted (2026-12-05).
 - The USB vendor/product ID is still Adafruit's test ID (`0x239A`/`0xCAFE`).
 - No secure boot: anyone with the board and the right tools can reflash it.
 

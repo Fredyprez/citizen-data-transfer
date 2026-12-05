@@ -38,4 +38,5 @@ Full history: the `Diagnostic Build 1.3d` folder's CHANGELOG.md.
 - **No diagnostic code:** no serial console, speed test, SCSI record or RAM
   test disk in this folder; the library's SCSI trace hook is removed.
 - Version 1.3 (SCSI INQUIRY).
-- Builds. **Not yet tested on hardware.**
+- Builds. Not yet tested on hardware at release; tested since (see the
+  README's Status).

@@ -54,7 +54,7 @@ firmware fix must be made in all three.
 | Off | No power, or the firmware isn't running |
 | Solid, from power-up, with no drive | Stuck in USB start-up |
 | Slow blink (1 s) | Running, no drive |
-| Solid | Drive accepted and idle |
+| Solid | Drive plugged in: being checked (up to 20 s), or accepted and idle. A drive that fails the checks then switches to the double blink. |
 | Fast blink | Phone reading the drive |
 | Double blink | Drive **rejected**: unplug the bridge to reset |
 
@@ -202,6 +202,12 @@ downloader.
   or the evidence.
 - The 20 s drive timeout assumes the phone waits 30 s for each command, as
   Linux/Android and macOS do. The iPhone's own timeout hasn't been measured.
+- A read the drive reports as successful isn't checked for length. A faulty
+  or malicious drive that sends fewer bytes than asked but reports success
+  has the rest filled from the read-ahead buffer's leftover data: an earlier
+  read of this drive, or of a drive plugged in earlier without unplugging
+  the bridge. The phone sees a successful copy. Normal drives don't do this,
+  and nothing is ever written to the drive. Accepted (2026-12-05).
 - The USB vendor/product ID is still Adafruit's test ID (`0x239A`/`0xCAFE`).
 - Secure boot (HAB) isn't set up: anyone with the board, the boot switch and NXP's tools can reflash it.
 
