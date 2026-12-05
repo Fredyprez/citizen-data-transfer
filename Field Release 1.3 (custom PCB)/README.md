@@ -20,7 +20,7 @@ firmware fix must be made in all three.
 | Build environment | `field_pcb` |
 | **File to flash** | **`.pio\build\field_pcb\firmware_ivt.bin`** |
 | Image SHA-256 | `13bc33a4cbec73ef56205aab18109df2dbe85f5f36d8c3b0a8829d77891c34f5` |
-| Status | **Tested on the PCB, 2026-12-01 to 2026-12-03:** tests P1–P12 pass, P13 (handling) is on hold. Software complete. |
+| Status | **Tested on the PCB, 2026-12-01 to 2026-12-03:** every test passes except the handling test, which is on hold. Software complete. |
 
 ## What it does
 

@@ -23,8 +23,7 @@ still `2677f1ee…532bf8e5`; `dev_teensy41` builds.
   the top LED, pad `GPIO_B1_08`. The Teensy branch (pin 13) is unchanged.
 - Rebuilt: custom PCB `firmware_ivt.bin` is now `13bc33a4…891c34f5`
   (READMEs updated; boot header unchanged); Teensy 4.1 `firmware.hex` is
-  unchanged (`2677f1ee…532bf8e5`); `dev_teensy41` builds. Test P1's
-  2026-11-25 hash (`242274c7…`) is for the previous PCB image.
+  unchanged (`2677f1ee…532bf8e5`); `dev_teensy41` builds.
 
 ## 2026-11-29: library folder fixed (no firmware change)
 
@@ -73,7 +72,8 @@ named it (`speed_test_running()`, `console_begin()`, `#if BRINGUP_RAMDISK`,
 - **Library:** the SCSI trace hook in `msc_device.c/.h` is inside
   `#if CFG_TUD_MSC_TRACE` blocks; only dev builds set it. Field images no
   longer call the hook at all.
-- **`scripts/export_field_release.py`**: writes a field release as its own
+- **`scripts/export_field_release.py`** (in the earlier single project;
+  not in this repository): writes a field release as its own
   source folder: `src/`, `lib/` (trace blocks removed), `include/`, a
   `platformio.ini` with only that environment, a README from `release/`,
   and for the PCB the SPT layout. It then scans every code file and fails
@@ -88,8 +88,6 @@ named it (`speed_test_running()`, `console_begin()`, `#if BRINGUP_RAMDISK`,
   Unlike before, a flash drive rejected while it runs disconnects it.
 - Version: field 1.3, dev 1.3d (field images changed, so 1.2 is not reused).
   1.2 was never flashed.
-- README: field releases section, code map with `diag/`, the rule that
-  diagnostic code goes in `diag/` only, release steps.
 - The 1.1 release folders were renamed `... 1.1 (OUT OF DATE)`.
 - All builds pass; unit tests pass. **Not yet tested on hardware.**
 
@@ -157,20 +155,6 @@ reconnect):
 All firmware builds pass; unit tests pass. **Not yet tested on hardware.**
 Release hashes: README, "Release images (1.2)".
 
-### Documentation
-
-- README rewritten: builds, getting started, flashing (Teensy 4.1 and the
-  PCB through SPT), behaviour, LED, code map, how to work on the code,
-  known gaps (now including HAB).
-- Moved out of the README: `docs/TESTING.md` (test procedure, results, test
-  log), `docs/BRINGUP.md` (custom board bring-up), `docs/TINYUSB-PORT.md`
-  (library additions and patches).
-- The field releases' READMEs are replaced by the README; their changelog
-  entries are below, under "Field releases".
-- REFERENCES: file and symbol names updated for the new layout.
-- Test results and SRS status (`.docx`) and the read-ahead design notes
-  moved into `docs/`.
-
 ## Field releases (separate folders, 2026-11-19 to 2026-11-25)
 
 Entries from the field release folders' own changelogs. Their other entries
@@ -197,11 +181,6 @@ Same two fixes as the development project (its CHANGELOG, 2026-11-25).
 - `firmware_ivt_v1.1.bin`: a copy of the build's `firmware_ivt.bin` in the
   folder root, so it's easy to find. The first-attempt bin from 1.0
   (`firmware_spt_first_flash.bin`) was not carried over.
-- README: new hashes; status (1.1 not yet flashed); step-by-step SPT
-  flashing for `firmware_ivt.bin` at `0x60001000`.
-- REFERENCES: new §9 (sources for the 20 s timeout).
-- README: what it does (timeout), known limitations (the two fixed items
-  removed, iPhone timeout not measured added).
 - Builds. Not yet tested on hardware.
 
 #### 2026-11-19 (field release)
@@ -254,16 +233,10 @@ SPT's RT1060 data confirms FlexSPI NOR uses FCB offset `0x0` and IVT offset
   `0x60002000`).
 - `platformio.ini`: `board_build.ldscript` and `extra_scripts` for
   `field_pcb`.
-- `README.md`: flashing now uses `firmware_spt.bin` through SPT's build
-  flow; new hashes. Not yet tested on the PCB.
 
 #### Version 1.0, release README
 
 - `src/main.cpp`: SCSI INQUIRY version is now `1.0` (was `0.2`).
-- `README.md` is now the release README: what the bridge does, the LED,
-  how to open, build and work in the project, flashing, image SHA-256,
-  known limitations, licenses. The development README is kept as
-  `README-dev.md`, with a note that its diagnostics aren't in this build.
 - Clean rebuilds give the same image hash.
 
 #### Field build (field_pcb)
@@ -312,10 +285,6 @@ Same two fixes as the development project (its CHANGELOG, 2026-11-25).
   `src/host_side.cpp`), rejects the drive: power cut, phone disconnected,
   double blink. 20 s: REFERENCES §9.
 - `src/main.cpp`: SCSI INQUIRY version `1.1` (was `1.0`).
-- README: new hash; Teensy Loader steps without PlatformIO.
-- REFERENCES: new §9 (sources for the 20 s timeout).
-- README: what it does (timeout), known limitations (the two fixed items
-  removed, iPhone timeout not measured added).
 - Builds. Not yet tested on hardware.
 
 #### 2026-11-19 (field release)
@@ -323,16 +292,12 @@ Same two fixes as the development project (its CHANGELOG, 2026-11-25).
 #### Version 1.0, release README
 
 - `src/main.cpp`: SCSI INQUIRY version is now `1.0` (was `0.2`).
-- `README.md` is now the release README: what the bridge does, the LED,
-  how to open, build and work in the project, flashing, image SHA-256,
-  known limitations, licenses. The development README is kept as
-  `README-dev.md`, with a note that its diagnostics aren't in this build.
 - Clean rebuilds give the same image hash.
 
 #### Field build (field_teensy41)
 
 A release copy with the development features removed, per the DDD's field
-build. Built, not yet hardware-tested.
+build. Built, currently in testing.
 
 - `platformio.ini`: one env, `field_teensy41` (Teensy 4.1). `-DFIELD_BUILD=1
   -DCFG_TUD_CDC=0`; `speed_test.cpp` and `scsi_trace.cpp` are not built.
@@ -391,9 +356,6 @@ drive.
 - Not covered: the RAM test disk builds, and a drive that hangs before
   TinyUSB mounts it (LED shows no drive, nothing presented).
 
-- README: block-size line, two new rejection reasons, known gap "no
-  timeout" replaced by "iPhone command timeout not measured".
-- REFERENCES: new §9, sources for the 20 s value.
 - Renamed `Downloads/Field Release` and `Downloads/Field Release Devboard`
   to `… (OUT OF DATE)`: they don't have these fixes.
 - New field releases 1.1 with both fixes, made from those copies:
@@ -439,7 +401,6 @@ never noticed the disconnect) and Files kept the drive.
     `yield()`); only `loop()` pauses.
 - The rejection path is unchanged: power cut, disconnected.
 - Comments: file header, `setup()`, above `device_connection_task()`.
-- README: connection behaviour and test steps 1–4.
 - Not yet tested on hardware.
 
 ### Rejection LED state
@@ -452,7 +413,6 @@ couldn't tell them apart (SRS S4.2).
   priority over the other states and lasts until the bridge is unplugged.
   The drive's power is still cut on a rejection, as before.
 - `src/main.cpp`: LED list in the file header comment updated.
-- README: LED table, the rejection paragraph and Known gaps updated.
 - Tried and reverted the same day: clearing the rejection when an
   acceptable drive is plugged in. That needed the rejected drive to keep
   its power, so the bridge could see it being swapped.
@@ -511,29 +471,6 @@ build_src_filter = -<*> +<../bringup/blink/>
 `0x60000000` with the flash config block (`FCFB`), and the IVT (tag `D1`) is
 at `0x60001000`, which is where the RT1062 boot ROM looks for them. Not yet
 run on the custom board.
-
-**Docs:**
-- README: a new "Custom board bring-up" section: build, convert to `.bin`,
-  write with SPT or `blhost` (raw at `0x60000000`, quad SPI option
-  `0xC0000007` to set the flash's QE bit), and a table of what each result
-  means.
-- REFERENCES §3: the `startup.c` GPIO remap and the `imxrt.h` register
-  names used.
-- README boot step: per the DDD, both switch positions start the serial
-  downloader until the `BT_FUSE_SEL` fuse is burned, so flash boot needs that
-  fuse first (permanent; never the security fuses). Added an optional
-  RAM-only check with NXP's LED example, which tests the chip and LEDs
-  before any fuse is burned.
-- README: the exact `BT_FUSE_SEL` burn steps (read first, then
-  `efuse-program-once 0x06 00000010`, then verify), with the warning that
-  the same fuse word holds `SEC_CONFIG`. REFERENCES §8: NXP AN12238 and the
-  Embedded Artists guide as sources.
-- Checked against SPT 26.09's own RT1060 data: the fuse locations are
-  confirmed. **Correction:** the flash option word is now `0xC0000002`
-  (50 MHz), not `0xC0000007`. On the RT1060 the last digit 7 means 120 MHz,
-  which is above the BY25Q16's 100 MHz limit. README: SPT's Flash
-  Programmer can load `firmware.hex` directly, so the `.bin` is only needed
-  for `blhost`.
 
 ### Unplugging the drive now removes it from the phone
 
@@ -614,18 +551,6 @@ pulling a USB stick, so the phone has to drop it.
   exists only after a drive has passed the checks. Removed from README
   Known gaps.
 - Both envs build with no warnings. Not yet tested on hardware.
-
-**Docs:** README updated: the connection behaviour, upload step 1, and test
-steps 2–5 (a new step 4 checks that unplugging the drive removes the
-bridge). README Test log: the phone trace above, which also shows the PNY
-drive passing the fail-closed checks.
-
-**SRS Test Case Status.docx:** status date 2026-11-12. Two rows added to
-"Tests on record" (the phone unplug trace, and this fix as built but
-untested). "Tests that can be run next" now lists the fail-closed rejection
-cases and a new drive-removal test. Record-keeping notes: the 2026-11-12
-phone wasn't recorded, and it may not be the earlier iPhone (it polled for
-a medium change, which the iPhone didn't).
 
 ### Drive checks now fail closed
 
@@ -787,15 +712,6 @@ read.
   Replug the drive.
 - Build: both envs build with no warnings. Not yet tested on hardware.
 
-#### Docs
-
-- README: new status line; the drive check list rewritten; "drive is
-  presented before the checks finish" removed from Known gaps; the format
-  rules and the speed-test case added; test drive requirement now says MBR
-  or no partition table.
-- REFERENCES: §8 points at `src/drive_check.cpp` and adds the GPT protective
-  MBR source; the 0xEE fact moved out of "Not from an outside source".
-
 ## 2026-11-09
 
 - Suspicious drives are rejected: the bridge cuts the drive's power and
@@ -817,8 +733,6 @@ read.
   - `src/host_side.h`: declares `s_drive_rejected`.
   - The log now lists every MBR partition and each one's filesystem.
   - Both envs build. Not yet tested on hardware.
-- README: described the drive checks and their gaps. REFERENCES: added the
-  TinyUSB facts the checks rely on (§2) and the format sources (new §8).
 
 ## 2026-11-04
 
@@ -835,11 +749,6 @@ read.
   - Side effect: the old 5 s read timeout is gone, so a drive that stops
     answering now hangs the phone's read until it is unplugged. Noted in the
     README known gaps.
-- README: described read-ahead, updated the `b` command note and known gaps
-  (no timeout, unchecked drive responses, read error codes), and noted that
-  the synthesized volume is on hold until the sponsor meeting.
-- REFERENCES: added the TinyUSB facts read-ahead relies on (§2) and the Axon
-  upload sources for the parity test (new §7).
 - Extracted `lib.zip` into `lib/`. Both envs build. Not yet tested on
   hardware.
 

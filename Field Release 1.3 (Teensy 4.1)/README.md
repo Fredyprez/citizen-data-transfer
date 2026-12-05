@@ -20,7 +20,7 @@ firmware fix must be made in all three.
 | Build environment | `field_teensy41` |
 | **File to flash** | **`.pio\build\field_teensy41\firmware.hex`** |
 | Image SHA-256 | `2677f1eedba24998b1832fd9688894bd4d6352468d2d801593c8c656532bf8e5` |
-| Status | **Tested, 2026-11-26 to 2026-11-30:** passes on the iPhone 17e, including the full S1.1 rejection set. Android (Galaxy A16 5G) tested on the Teensy 4.1 on 2026-11-18, before release 1.3: drive shown, writes refused, hashes match. Software complete. |
+| Status | **Tested, 2026-11-26 to 2026-11-30:** passes on the iPhone 17e, including the full S1.1 rejection set. Android (Galaxy A16 5G) tested on the Teensy 4.1 on 2026-11-18, with the development build: it already had the field behaviour (drive checks, write refusal, rejection) but was not yet organized into the field releases. Drive shown, writes refused, hashes match. Release 1.3 adds the block-size and 20 s timeout rejections; the read and write-refusal path is the same. Software complete. |
 
 ## What it does
 

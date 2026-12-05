@@ -133,8 +133,8 @@ The software is complete.
 
 | Build | Status |
 |---|---|
-| Custom PCB field 1.3 | **PCB tests P1–P12 pass (2026-12-01 to 2026-12-03):** boot, drive accepted, writes refused, 1 GB to the iPhone at 33.1 MB/s with matching hash, LED states, removal, the full S1.1 rejection set, every drive-check case (bad-drive gadget), the 20 s timeout, and current draw (220 mA peak). P13 (handling) is on hold. |
-| Teensy 4.1 field 1.3 | **Passes on the iPhone 17e (2026-11-26 to 2026-11-30):** drive shown, writes refused, all 10 dataset hashes match, exFAT and a USB-C drive, 32.6 MB/s, LED states, removal, the full S1.1 rejection set. Android (Galaxy A16 5G) also tested on the Teensy 4.1 (2026-11-18, before release 1.3): drive shown, writes refused, hashes match. |
+| Custom PCB field 1.3 | **PCB tests pass (2026-12-01 to 2026-12-03):** boot, drive accepted, writes refused, 1 GB to the iPhone at 33.1 MB/s with matching hash, LED states, removal, the full S1.1 rejection set, every drive-check case (bad-drive gadget), the 20 s timeout, and current draw (220 mA peak). The handling test is on hold. |
+| Teensy 4.1 field 1.3 | **Passes on the iPhone 17e (2026-11-26 to 2026-11-30):** drive shown, writes refused, all 10 dataset hashes match, exFAT and a USB-C drive, 32.6 MB/s, LED states, removal, the full S1.1 rejection set. Android (Galaxy A16 5G) tested on the Teensy 4.1 on 2026-11-18, with the development build: it already had the field behaviour (drive checks, write refusal, rejection) but was not yet organized into the field releases. Drive shown, writes refused, hashes match. Release 1.3 adds the block-size and 20 s timeout rejections; the read and write-refusal path is the same. |
 | Diagnostic 1.3d | Builds; unit tests pass. |
 
 ## Known limitations (all builds)
