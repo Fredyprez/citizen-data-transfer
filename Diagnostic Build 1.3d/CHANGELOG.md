@@ -1,74 +1,5 @@
 # Changelog
 
-## 2026-12-03: S3.3 setup time and enclosure (documentation only)
-
-- `docs/SRS Test Case Status.docx`: S3.3 criterion 1 pass (files
-  accessible in about 36.24 s, limit 60 s) and criterion 3 pass (the
-  enclosure leaves both USB ports usable); test plan item 8 note. Counts
-  now 75 pass, 3 partial, 8 not run, 6 blocked.
-- `TESTING.md`: test log entry.
-
-## 2026-12-03: S4.1 complete, USB-C on the PCB, stale text (documentation only)
-
-`docs/SRS Test Case Status.docx`:
-- S4.1 criteria 1, 2 and 4: pass. exFAT was tested on the iPhone 17e
-  (2026-11-27, 2026-11-29); the team accepts Fredy Perez's documentation
-  set for the Android test. All S4.1 criteria now pass.
-- S1.4 test case 1 and criterion 1: pass, over the custom PCB's USB-C port
-  (P2–P6).
-- S4.2 criterion 4: rejection also recorded on the PCB (P9); still partial
-  (no approved SRS state table).
-- Test plan items 1 and 9: pass. Subtitle, summary, gaps, hardware note,
-  "tests that can be run next" and the Android note brought up to date;
-  `docs/TESTING.md` references now `TESTING.md`.
-- Counts now 73 pass, 4 partial, 8 not run, 7 blocked.
-
-`TESTING.md`: the Android entry notes that Fredy Perez's documentation is
-accepted as complete.
-
-## 2026-12-03: sourcing, layout review and acquisition record (documentation only)
-
-`docs/SRS Test Case Status.docx`:
-- S1.2 test case 4 and all of S2.1: pass. Sourcing is covered in the
-  team's separate sourcing documentation (not in this repository); the
-  sponsor cleared the team on Fla. Stat. § 287.138 compliance.
-- S2.2 test cases 1–3: pass, the PCB layout was reviewed. Test case 5 and
-  criterion 4 stay not run: fine details (measured impedance, USB timing
-  and signal quality) can't be tested with the equipment and time
-  available; no further action planned.
-- S4.1 criterion 3: pass, confirmed with the sponsor (Axon's logging is
-  the acquisition record).
-- Test plan items 3 (pass) and 4 (partial). Counts now 68 pass, 9
-  partial, 8 not run, 7 blocked.
-
-## 2026-12-03: device weight recorded (documentation only)
-
-- S3.1: the complete device (custom PCB in its enclosure with the adapter)
-  weighs 18.8 g, under the 20 g limit. Weighed by Samuel Luongo; reviewed
-  by Lucas. Recorded in `TESTING.md` (results summary, test log) and
-  `docs/SRS Test Case Status.docx`: S3.1 test cases 1–3 and the
-  criterion pass (USF mechanical lab scale, assumed calibrated); test plan
-  item 6 pass; a tests-on-record row added. Counts now 56 pass, 9
-  partial, 20 not run, 7 blocked.
-
-## 2026-12-03: TESTING.md moved to the repository root (documentation only)
-
-- `docs/TESTING.md` → `TESTING.md` at the repository root, next to the
-  overall README, since it covers all three builds. Moved with `git mv`.
-  References updated in all four READMEs and both field CHANGELOG headers.
-  Older CHANGELOG entries keep the old path.
-
-## 2026-12-03: READMEs and docs brought up to date (documentation only)
-
-- Status sections in all four READMEs: software complete; PCB tests P1–P12
-  pass, P13 on hold; the Teensy results. Removed "not yet tested on
-  hardware".
-- `README.md` (this folder), known gaps: an unreadable drive is rejected by
-  the 20 s timeout, not at once.
-- `docs/TESTING.md`: 2026-12-03 results summary; P1 re-checked against the
-  current image (`13bc33a4…`); a README reference fixed.
-- `docs/BRINGUP.md`: status note (bring-up complete, W25Q16DV, fuse burned).
-
 ## 2026-12-03: comments brought up to date (no firmware change)
 
 Comment-only review of all three folders. Rebuilt: custom PCB
@@ -85,46 +16,6 @@ still `2677f1ee…532bf8e5`; `dev_teensy41` builds.
 - `Field Release 1.3 (custom PCB)/platformio.ini`: status LED is
   `GPIO_B1_09`, not `GPIO_B1_08`.
 
-## 2026-12-03: bad-drive gadget results on the custom PCB (documentation only)
-
-- `docs/TESTING.md`: P9 and P11 results from the bad-drive gadget
-  (`Downloads\bad-drive-gadget`, a storage-only RP2350-Zero fake drive with
-  one build per drive check), custom PCB, iPhone 17e and iPad (A16), run by
-  Samuel Luongo, reviewer to be recorded. Control accepted; ten scenarios
-  rejected (seven at once, three by the 20 s drive timeout). P11's method
-  is now the gadget's `r10_stall` build. New P9 rows for the 4096-byte,
-  unreadable-sector, partition-past-the-end, no-partitions and
-  unreadable-partition cases. Test log entry, including the finding that
-  TinyUSB's host driver doesn't clear an endpoint stall, so unreadable
-  drives are caught by the timeout rather than at once.
-- `docs/SRS Test Case Status.docx`: new "Tests on record" row. No status
-  changes.
-- S1.1 rejection set on the custom PCB, run by Samuel Luongo: Pico HID+MSC
-  gadget, USB keyboard and USB network adapter (2026-12-02), real GPT and
-  NTFS drives (date not recorded), all rejected. P9 rows added (the gadget
-  GPT/NTFS rows are now labelled "(gadget)"), a test log entry, and a
-  "Tests on record" row. Reviewer to be recorded.
-- Custom PCB P2, P3, P4, P7, P8 and P10 recorded as Pass (2026-12-02,
-  Samuel Luongo); P6 Pass (1 GB to the iPhone in about 30.17 s = 33.1 MB/s,
-  hash matches); P5 run to completion on the Teensy 4.1 development board, with
-  a single hash accepted on the PCB (same software); P13 on hold.
-
-## 2026-12-02: 256-byte configuration descriptor limit logged (documentation only)
-
-- Known limitations in all four READMEs: a device with a configuration
-  descriptor over 256 bytes (`CFG_TUH_ENUMERATION_BUFSIZE`) is never set
-  up, not formally rejected. Plain drives are about 32–85 bytes; only
-  composite devices exceed it. Accepted as no risk to the drive or the
-  evidence; no firmware change.
-
-## 2026-12-02: current draw was on the custom PCB (documentation only)
-
-- The 2026-12-01 current measurement (peak 220 mA, idle 170 mA) was on the
-  custom PCB, not the Teensy 4.1. Corrected in `docs/TESTING.md` (test log;
-  P12 recorded as Pass) and `docs/SRS Test Case Status.docx`: S3.2 test
-  cases 2 and 3 and criterion 1 Partial → Pass; criterion 2 (idle ≤ 50 mA)
-  stays Blocked. Summary now 52 pass, 9 partial, 20 not run, 11 blocked.
-
 ## 2026-12-01: custom PCB status LED moved to the middle LED
 
 - `src/board.cpp` (all three folders, identical): with `CUSTOM_PCB`, the
@@ -135,37 +26,6 @@ still `2677f1ee…532bf8e5`; `dev_teensy41` builds.
   unchanged (`2677f1ee…532bf8e5`); `dev_teensy41` builds. Test P1's
   2026-11-25 hash (`242274c7…`) is for the previous PCB image.
 
-## 2026-12-01: sponsor decision on S4.1 criterion 5 (documentation only)
-
-- The sponsor (Major Ross) says the hash tests and Axon's logging system
-  fulfil S4.1 criterion 5, the acquisition record. No acquisition record
-  will be built into the bridge.
-- `docs/SRS Test Case Status.docx`: S4.1 criterion 5 Blocked → Pass, on
-  the sponsor's decision. Criterion 3 stays Not run, with its evidence
-  updated. Test Plan item 9 and the summary updated: 92 items, 49 pass,
-  9 partial, 23 not run, 11 blocked.
-- New test recorded: current draw on the Teensy 4.1 (S3.2), peak 220 mA
-  during a transfer and idle 170 mA. `docs/TESTING.md` test log; SRS status
-  doc: S3.2 test cases 2 and 3 and criterion 1 Not run → Partial
-  (development board); criterion 2 (idle ≤ 50 mA) stays Blocked, with the
-  170 mA noted; a new "Tests on record" row; Test Plan item 7. Summary now
-  49 pass, 12 partial, 20 not run, 11 blocked.
-
-## 2026-11-30: test reviewer recorded (documentation only)
-
-- Fredy Perez reviewed five tests: 2026-11-04 read-ahead, 2026-11-12 SRS
-  tests, 2026-11-15 HID gadget rejection, 2026-11-27/29 exFAT and USB-C
-  drive, 2026-11-29 rejection set. Added to
-  `docs/TESTING.md` (test log) and `docs/SRS Test Case Status.docx` ("Tests
-  on record" and the record-keeping notes). Samuel Luongo is recorded as
-  the executor of the 2026-11-04 and 2026-11-15 tests.
-- Isaac Dube reviewed the Android test (Galaxy A16 5G, run by Fredy Perez).
-- Samuel Luongo reviewed the 2026-11-25 PC checks run by Claude Code (unit
-  tests and the PCB image hash, test P1).
-- New test recorded: 2026-11-30, Pico HID+MSC gadget rejected (run by
-  Samuel Luongo, reviewed by Fredy Perez), replacing the unrecorded
-  2026-11-15 result. Added to `docs/TESTING.md` and the SRS status doc.
-
 ## 2026-11-29: library folder fixed (no firmware change)
 
 - In all three folders, `lib/lib/Adafruit_TinyUSB_Arduino` moved to
@@ -174,21 +34,6 @@ still `2677f1ee…532bf8e5`; `dev_teensy41` builds.
 - Rebuilt after the move: `dev_teensy41` builds and the 12 native unit tests
   pass. The field images match their READMEs: custom PCB `firmware_ivt.bin`
   `242274c7…eb65922`, Teensy 4.1 `firmware.hex` `2677f1ee…532bf8e5`.
-
-## 2026-11-29: test results recorded (documentation only)
-
-No firmware change.
-- `docs/TESTING.md`: new 2026-11-29 status in the results summary, and
-  three test log entries: the Galaxy A16 5G (Android) test, exFAT with a
-  USB-C drive through an adapter, and the S1.1 rejection set (GPT, NTFS,
-  corrupted boot sector, keyboard, network adapter).
-- `docs/SRS Test Case Status.docx`: status as of 2026-11-29. Added S1.1
-  test case 5 (SRS v2.2) and three rows in "Tests on record". S1.4 test case
-  6 and S3.3 test case 7 are now Pass, and S4.2 criterion 4 is now Partial.
-  Updated the evidence for exFAT and Android, the summary (92 items: 48
-  pass, 9 partial, 23 not run, 12 blocked), the next tests and the
-  record-keeping notes.
-- Android test drive added (PNY FAT32 "ESD-USB") in both documents.
 
 ## 2026-11-25: three separate build folders
 

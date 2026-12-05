@@ -9,12 +9,6 @@ Full history: the `Diagnostic Build 1.3d` folder's CHANGELOG.md. Test log:
   `src/passthrough.cpp` and `tusb_config_teensy4.h`. Rebuilt:
   `firmware.hex` unchanged (`2677f1ee…532bf8e5`).
 
-## 2026-12-02: 256-byte configuration descriptor limit logged (README only)
-
-- Known limitations: a device with a configuration descriptor over 256
-  bytes is never set up (slow blink, power stays on). Accepted as no risk
-  to the drive or the evidence; no firmware change.
-
 ## 2026-12-01: custom PCB LED change in the shared source (no change here)
 
 - `src/board.cpp`: the custom PCB branch now uses the middle LED (pad

@@ -10,12 +10,6 @@ Full history: the `Diagnostic Build 1.3d` folder's CHANGELOG.md. Test log:
   (status LED is `GPIO_B1_09`). Rebuilt: `firmware_ivt.bin` unchanged
   (`13bc33a4…891c34f5`).
 
-## 2026-12-02: 256-byte configuration descriptor limit logged (README only)
-
-- Known limitations: a device with a configuration descriptor over 256
-  bytes is never set up (slow blink, power stays on). Accepted as no risk
-  to the drive or the evidence; no firmware change.
-
 ## 2026-12-01: status LED moved to the middle LED
 
 - `src/board.cpp` (custom PCB): the status LED is now the middle LED, pad
