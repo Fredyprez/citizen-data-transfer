@@ -10,7 +10,7 @@ diagnostic tools. This folder holds only the source this build uses.
 
 The firmware is kept as three folders with the same `src/`: this one,
 `Field Release 1.3 (custom PCB)`, and `Diagnostic Build 1.3d` (the same
-firmware plus the diagnostic tools, with the full history and test log). A
+firmware plus the diagnostic tools, with the full history). A
 firmware fix must be made in all three.
 
 | | |
@@ -20,7 +20,7 @@ firmware fix must be made in all three.
 | Build environment | `field_teensy41` |
 | **File to flash** | **`.pio\build\field_teensy41\firmware.hex`** |
 | Image SHA-256 | `2677f1eedba24998b1832fd9688894bd4d6352468d2d801593c8c656532bf8e5` |
-| Status | **Tested, 2026-11-26 to 2026-11-30:** passes on the iPhone 17e, including the full S1.1 rejection set (`TESTING.md` at the repository root). Software complete. |
+| Status | **Tested, 2026-11-26 to 2026-11-30:** passes on the iPhone 17e, including the full S1.1 rejection set. Software complete. |
 
 ## What it does
 
@@ -60,13 +60,27 @@ firmware fix must be made in all three.
 
 ## Building
 
+The release image, `.pio\build\field_teensy41\firmware.hex`, is in the
+repository, so you can flash it without building. It is stored byte for
+byte (`.gitattributes` marks `*.hex` as binary), so a fresh clone matches
+the hash above on any OS. Nothing else under `.pio\` is in the repository:
+PlatformIO creates it when you build.
+
+To build it yourself:
+
 1. Install **VS Code** and its **PlatformIO IDE** extension.
 2. **File → Open Folder…** and pick this folder. Wait for PlatformIO to
    download its tools the first time (the Teensy core is pinned, so every PC
    builds the same image).
-3. Click **Build** (✓ in the status bar), or run `pio run`.
+3. Click **Build** (✓ in the status bar), or run `pio run -e field_teensy41`.
+   This replaces the image above with your build.
 4. Check the image against the hash above:
-   `certutil -hashfile .pio\build\field_teensy41\firmware.hex SHA256`
+   - Windows: `certutil -hashfile .pio\build\field_teensy41\firmware.hex SHA256`
+   - macOS: `shasum -a 256 .pio/build/field_teensy41/firmware.hex`
+   - Linux: `sha256sum .pio/build/field_teensy41/firmware.hex`
+
+If you change the source, the hash changes: update it in this README and
+the repository README, and commit the new `firmware.hex`.
 
 ## Flashing
 

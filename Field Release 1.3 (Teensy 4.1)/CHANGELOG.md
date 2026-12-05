@@ -1,7 +1,6 @@
 # Changelog
 
-Full history: the `Diagnostic Build 1.3d` folder's CHANGELOG.md. Test log:
-`TESTING.md` at the repository root.
+Full history: the `Diagnostic Build 1.3d` folder's CHANGELOG.md.
 
 ## 2026-12-03: comments brought up to date (no firmware change)
 

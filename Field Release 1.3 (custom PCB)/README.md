@@ -10,7 +10,7 @@ diagnostic tools. This folder holds only the source this build uses.
 
 The firmware is kept as three folders with the same `src/`: this one,
 `Field Release 1.3 (Teensy 4.1)`, and `Diagnostic Build 1.3d` (the same
-firmware plus the diagnostic tools, with the full history and test log). A
+firmware plus the diagnostic tools, with the full history). A
 firmware fix must be made in all three.
 
 | | |
@@ -20,7 +20,7 @@ firmware fix must be made in all three.
 | Build environment | `field_pcb` |
 | **File to flash** | **`.pio\build\field_pcb\firmware_ivt.bin`** |
 | Image SHA-256 | `13bc33a4cbec73ef56205aab18109df2dbe85f5f36d8c3b0a8829d77891c34f5` |
-| Status | **Tested on the PCB, 2026-12-01 to 2026-12-03:** tests P1–P12 pass, P13 (handling) is on hold (`TESTING.md` at the repository root). Software complete. |
+| Status | **Tested on the PCB, 2026-12-01 to 2026-12-03:** tests P1–P12 pass, P13 (handling) is on hold. Software complete. |
 
 ## What it does
 
@@ -60,14 +60,28 @@ firmware fix must be made in all three.
 
 ## Building
 
+The release image, `.pio\build\field_pcb\firmware_ivt.bin`, is in the
+repository, so you can flash it without building. It is stored byte for
+byte (`.gitattributes` marks `*.bin` as binary), so a fresh clone matches
+the hash above on any OS. Nothing else under `.pio\` is in the repository,
+including `firmware_spt.bin`: PlatformIO creates it when you build.
+
+To build it yourself:
+
 1. Install **VS Code** and its **PlatformIO IDE** extension.
    For flashing: NXP's **MCUXpresso Secure Provisioning Tool (SPT)**.
 2. **File → Open Folder…** and pick this folder. Wait for PlatformIO to
    download its tools the first time (the Teensy core is pinned, so every PC
    builds the same image).
-3. Click **Build** (✓ in the status bar), or run `pio run`.
+3. Click **Build** (✓ in the status bar), or run `pio run -e field_pcb`.
+   This replaces the image above with your build.
 4. Check the image against the hash above:
-   `certutil -hashfile .pio\build\field_pcb\firmware_ivt.bin SHA256`
+   - Windows: `certutil -hashfile .pio\build\field_pcb\firmware_ivt.bin SHA256`
+   - macOS: `shasum -a 256 .pio/build/field_pcb/firmware_ivt.bin`
+   - Linux: `sha256sum .pio/build/field_pcb/firmware_ivt.bin`
+
+If you change the source, the hash changes: update it in this README and
+the repository README, and commit the new `firmware_ivt.bin`.
 
 ## Flashing (MCUXpresso Secure Provisioning Tool)
 

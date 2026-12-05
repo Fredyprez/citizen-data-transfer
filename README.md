@@ -12,7 +12,7 @@ details.
 |---|---|---|
 | `Field Release 1.3 (custom PCB)` | The team's custom i.MX RT1062 PCB | **The release for the real device.** No serial port, no log, no diagnostic tools. |
 | `Field Release 1.3 (Teensy 4.1)` | PJRC Teensy 4.1 (dev board) | The same release firmware, built for the dev board |
-| `Diagnostic Build 1.3d` | Teensy 4.1 | Release firmware **plus** diagnostic tools (serial log, speed test, SCSI record). Also holds the full history, test log, references and unit tests. **Never use it for evidence.** |
+| `Diagnostic Build 1.3d` | Teensy 4.1 | Release firmware **plus** diagnostic tools (serial log, speed test, SCSI record). Also holds the full history, references and unit tests. **Never use it for evidence.** |
 
 ## Which one do I use?
 
@@ -22,7 +22,7 @@ details.
   release.
 - **Finding out *why* something fails** (why a drive was rejected, what the
   phone sent, read speed): Diagnostic Build on the Teensy 4.1.
-- **Unit tests, test log, change history:** Diagnostic Build folder.
+- **Unit tests, change history:** Diagnostic Build folder.
 
 ## At a glance
 
@@ -69,13 +69,23 @@ each. The Diagnostic Build only adds its tools from `diag/`.
 
 ## Building (all three)
 
+The two field release images (the "File to flash" above) are in the
+repository, so they can be flashed without building. They are stored byte
+for byte (`.gitattributes` marks `*.hex` and `*.bin` as binary), so a fresh
+clone matches the hashes above on any OS. Everything else under each
+`.pio\` folder is build output and isn't in the repository (`.gitignore`),
+including the Diagnostic Build's image: build it before flashing.
+
 1. Install **VS Code** and the **PlatformIO IDE** extension.
 2. **File -> Open Folder...** and pick the build's folder. The Teensy core
    is pinned (`teensy@6.0.0`, Teensyduino 1.62), so every PC builds the same
    image.
-3. **Build** (the check mark in the status bar), or `pio run`.
+3. **Build** (the check mark in the status bar), or `pio run -e <build
+   environment>`.
 4. For a field release, check the image against the hash above:
-   `certutil -hashfile <file to flash> SHA256`
+   - Windows: `certutil -hashfile <file to flash> SHA256`
+   - macOS: `shasum -a 256 <file to flash>`
+   - Linux: `sha256sum <file to flash>`
 
 ## Flashing
 
@@ -100,18 +110,16 @@ port at 134 baud, but only while it is connected.
   `lib/` are separate copies, and should stay identical.
 - Diagnostic code goes only in `Diagnostic Build 1.3d\diag\`, never in
   `src/`. The field releases must contain no diagnostic code.
-- After a change, rebuild both field releases and update the hash in their
-  READMEs.
+- After a change, rebuild both field releases, update the hash in their
+  READMEs and this one, and commit the two new images. They are the only
+  build output kept in the repository.
 
 ## Testing
 
 - **Unit tests** (drive-check parsing, on a PC): in `Diagnostic Build 1.3d`,
   run `pio test -e native`. Needs `g++` on the PATH (MSYS2). 12 of 12 passed
   on 2026-11-25.
-- **Test log, procedures and results:** [TESTING.md](TESTING.md), next to
-  this README.
-  It includes the PCB test procedure (tests P1-P13) and a results table.
-- **SRS status:** `Diagnostic Build 1.3d\docs\SRS Test Case Status.docx`.
+- **Test procedures, results and SRS status:** in the team's SRS.
 
 ## Status (2026-12-03)
 
@@ -119,8 +127,8 @@ The software is complete.
 
 | Build | Status |
 |---|---|
-| Custom PCB field 1.3 | **PCB tests P1–P12 pass (2026-12-01 to 2026-12-03):** boot, drive accepted, writes refused, 1 GB to the iPhone at 33.1 MB/s with matching hash, LED states, removal, the full S1.1 rejection set, every drive-check case (bad-drive gadget), the 20 s timeout, and current draw (220 mA peak). P13 (handling) is on hold. Details: `TESTING.md`. |
-| Teensy 4.1 field 1.3 | **Passes on the iPhone 17e (2026-11-26 to 2026-11-30):** drive shown, writes refused, all 10 dataset hashes match, exFAT and a USB-C drive, 32.6 MB/s, LED states, removal, the full S1.1 rejection set. Android (Galaxy A16 5G) also tested; that record doesn't name the board. Details: `TESTING.md`. |
+| Custom PCB field 1.3 | **PCB tests P1–P12 pass (2026-12-01 to 2026-12-03):** boot, drive accepted, writes refused, 1 GB to the iPhone at 33.1 MB/s with matching hash, LED states, removal, the full S1.1 rejection set, every drive-check case (bad-drive gadget), the 20 s timeout, and current draw (220 mA peak). P13 (handling) is on hold. |
+| Teensy 4.1 field 1.3 | **Passes on the iPhone 17e (2026-11-26 to 2026-11-30):** drive shown, writes refused, all 10 dataset hashes match, exFAT and a USB-C drive, 32.6 MB/s, LED states, removal, the full S1.1 rejection set. Android (Galaxy A16 5G) also tested; that record doesn't name the board. |
 | Diagnostic 1.3d | Builds; unit tests pass. |
 
 ## Known limitations (all builds)

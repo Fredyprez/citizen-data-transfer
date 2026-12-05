@@ -15,8 +15,7 @@ field releases are separate folders with no diagnostic code:
 
 **Status (2026-12-03):** builds; software complete. Same firmware
 behaviour as field release 1.3, plus the tools below. The field releases
-were tested on the Teensy 4.1 and the custom PCB:
-[TESTING.md](../TESTING.md) at the repository root.
+were tested on the Teensy 4.1 and the custom PCB.
 
 ## Builds
 
@@ -28,6 +27,10 @@ were tested on the Teensy 4.1 and the custom PCB:
 | `native` | PC unit tests for the drive checks' parsing: `pio test -e native` (needs `gcc`/`g++` on the PATH, e.g. from MSYS2). |
 
 ## Building and flashing
+
+Nothing under `.pio\` is in the repository: build before you flash. The
+first `pio test -e native` also downloads the Unity test framework, so it
+needs internet access.
 
 1. Install **VS Code** and its **PlatformIO IDE** extension.
 2. **File → Open Folder…** and pick this folder.
@@ -134,7 +137,7 @@ never in `src/`, so `src/` stays identical to the field releases'.
 ## More documents
 
 [CHANGELOG.md](CHANGELOG.md), [REFERENCES.md](REFERENCES.md),
-[TESTING.md](../TESTING.md) (repository root), [docs/BRINGUP.md](docs/BRINGUP.md),
+[docs/BRINGUP.md](docs/BRINGUP.md),
 [docs/TINYUSB-PORT.md](docs/TINYUSB-PORT.md).
 
 ## Licenses

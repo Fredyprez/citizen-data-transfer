@@ -1,0 +1,9 @@
+# PlatformIO build output and downloaded libraries: rebuilt locally.
+**/.pio/**
+
+# Except the two release images the field READMEs tell you to flash.
+!**/.pio/build/
+!**/.pio/build/field_teensy41/
+!**/.pio/build/field_teensy41/firmware.hex
+!**/.pio/build/field_pcb/
+!**/.pio/build/field_pcb/firmware_ivt.bin

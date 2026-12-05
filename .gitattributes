@@ -1,0 +1,5 @@
+# Firmware images are stored byte for byte, so their SHA-256 matches the
+# README on every OS (no line-ending conversion).
+*.hex binary
+*.bin binary
+*.elf binary
