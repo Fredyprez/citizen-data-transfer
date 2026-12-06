@@ -209,10 +209,3 @@ The software is complete.
 - The USB vendor/product ID is still Adafruit's test ID (`0x239A`/`0xCAFE`).
 - No secure boot: anyone with the board and the right tools can reflash it.
 
-## Old folders
-
-These are earlier versions. They are not in this repository; they are kept
-for reference in `Downloads` on the original PC. Don't build or flash them:
-`Field Release (OUT OF DATE)`, `Field Release 1.1 (OUT OF DATE)`,
-`Field Release Devboard (OUT OF DATE)` and
-`Field Release Devboard 1.1 (OUT OF DATE)`.
