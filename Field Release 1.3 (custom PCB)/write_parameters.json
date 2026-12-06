@@ -1,0 +1,32 @@
+{
+    "fuses": {
+        "preset_mode": "otp_fuses",
+        "groups": [
+            {
+                "id": "CLOSE_HAB",
+                "description": "HAB security configuration",
+                "script_parameter": "close_HAB",
+                "registers": [
+                    {
+                        "id": "fuse6",
+                        "value_int": "0",
+                        "mask_int": "0x0002"
+                    }
+                ]
+            },
+            {
+                "id": "USER_OTP_CONFIG",
+                "description": "User OTP configuration",
+                "script_parameter": "burn_OTP_user_config",
+                "registers": [
+                    {
+                        "id": "fuse6",
+                        "value_int": "0x0010",
+                        "mask_int": "0x0010"
+                    }
+                ]
+            }
+        ]
+    },
+    "image_start_addr_int": "0x60002000"
+}

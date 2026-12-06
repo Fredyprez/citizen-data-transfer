@@ -1,9 +1,12 @@
 # Evidence Bridge: Field Release 1.3 (custom PCB)
 
-Firmware for the USF CIS4910 Group 4 Evidence Bridge on the team's custom i.MX RT1062 PCB (W25Q16DV 2 MB flash). A
-citizen's flash drive plugs into the bridge's USB-A port; the deputy's
-phone plugs into its USB-C port. The phone sees the drive's files
-**read-only** and never talks to the drive directly.
+University of South Florida, CIS4910, Group 4. Sponsor: Pasco County
+Sheriff's Office.
+
+This is the firmware for the Evidence Bridge on the team's custom
+i.MX RT1062 PCB. A citizen's flash drive plugs into the bridge's USB-A port;
+the deputy's phone plugs into its USB-C port. The phone sees the drive's
+files **read-only** and never talks to the drive directly.
 
 This is the **field release**: no USB serial port, no log, and no
 diagnostic tools. This folder holds only the source this build uses.
@@ -16,9 +19,10 @@ firmware fix must be made in all three.
 | | |
 |---|---|
 | Version | 1.3 (reported to the phone in the drive's SCSI INQUIRY) |
-| Board | the team's custom i.MX RT1062 PCB (W25Q16DV 2 MB flash) |
+| Board | The team's custom i.MX RT1062 PCB (W25Q16DV 2 MB flash) |
 | Build environment | `field_pcb` |
 | **File to flash** | **`.pio\build\field_pcb\firmware_ivt.bin`** |
+| SPT write configuration | `write_parameters.json` (see "The write configuration" under Flashing) |
 | Image SHA-256 | `13bc33a4cbec73ef56205aab18109df2dbe85f5f36d8c3b0a8829d77891c34f5` |
 | Status | **Tested on the PCB, 2026-12-01 to 2026-12-03:** every test passes except the handling test, which is on hold. Software complete. |
 
@@ -95,10 +99,31 @@ no FCB. SPT writes the FCB (the flash setup block at `0x60000000`) itself
 from the boot memory settings below. Check the file's SHA-256 against the
 table above first.
 
+### The write configuration (`write_parameters.json`)
+
+This file, in this folder, tells SPT which of the processor's one-time
+fuses must be set when it writes the image. It is the configuration the team
+used to flash the PCB. It does not contain the firmware or the flash memory
+settings; those are set in steps 3 and 4.
+
+| Entry | Value | Meaning |
+|---|---|---|
+| `CLOSE_HAB` | `fuse6`, value `0`, mask `0x0002` | Leaves `SEC_CONFIG` unburned. Secure boot stays off, so the board accepts this unsigned image. |
+| `USER_OTP_CONFIG` | `fuse6`, value `0x0010`, mask `0x0010` | Requires `BT_FUSE_SEL` to be burned, so that boot switch position 00 starts the firmware from flash. |
+| `image_start_addr_int` | `0x60002000` | Where the application starts. SPT uses this only for on-chip memory, so it has no effect here: `firmware_ivt.bin` is still written at `0x60001000`. |
+
+Before writing, SPT reads the board's fuses and compares them with this
+file:
+
+- **The team's PCB:** `BT_FUSE_SEL` is already burned. SPT reports that all
+  fuses match, and burns nothing.
+- **A newly assembled PCB:** `BT_FUSE_SEL` is not burned yet. SPT asks for
+  confirmation, then burns it. **This is permanent.**
+
 ### 1. Put the board in the serial downloader
 
-The boot switch (`BT_FUSE_SEL` is already burned): **00** runs the firmware
-from flash; **01** starts NXP's serial downloader, for writing firmware.
+Boot switch: **00** runs the firmware from flash (once `BT_FUSE_SEL` is
+burned); **01** starts NXP's serial downloader, for writing firmware.
 
 1. Unplug the board from everything. Set the boot switch to **01**.
 2. Plug the board's USB-C into the PC. Windows sees the NXP ROM loader
@@ -133,7 +158,7 @@ Click **Create**.
   - Leave the rest as the template has it: device type QuadSPI SDR NOR,
     query pads 1, command pads 1, quad mode setting not configured, misc
     mode disabled, option 1 no. Together these are the option word
-    **`0xC0000002`** the team used for 1.0.
+    **`0xC0000002`**.
   - Click **Test the configuration** (board connected, switch 01). It
     should pass the read test and the bootloader test. Then **OK**.
 
@@ -143,11 +168,18 @@ Click **Create**.
 2. **Uncheck "Use built image".**
 3. **Image path:** browse to `.pio\build\field_pcb\firmware_ivt.bin` in this
    folder.
-4. Click **Write image**. SPT loads its flashloader, configures the flash,
-   writes the FCB at `0x60000000` and the image at `0x60001000`.
-5. **If a confirmation dialog appears about burning fuses or any
-   irreversible operation, click Cancel.** No fuses need burning; stop and
-   check with the team.
+4. **Additional input files:** find the write parameters file, click
+   **Import**, and choose `write_parameters.json` from this folder.
+5. Click **Write image**. SPT checks the fuses, loads its flashloader,
+   configures the flash, and writes the FCB at `0x60000000` and the image at
+   `0x60001000`.
+6. If SPT asks to confirm an irreversible operation (burning fuses):
+   - **The team's PCB: click Cancel.** Its fuse is already burned, so this
+     prompt should not appear.
+   - **A newly assembled PCB:** continue only if the one fuse listed is
+     `BOOT_CFG1` (index `0x6`) with value `0x10`, which is `BT_FUSE_SEL`.
+     For anything else, click **Cancel**. Never burn `SEC_CONFIG` (value
+     `0x2`): the board would then refuse this unsigned firmware for good.
 
 *Fallback, if the Write image view won't accept the file:* **Tools → Flash
 Programmer**, target memory **Boot memory**, click **Configure**. Set
@@ -167,7 +199,7 @@ that already booted an earlier image.
 
 If the LED stays off, the board isn't booting from flash: set the switch
 back to 01 and flash again. A bad image can't brick the board. Don't burn
-any more fuses. Don't write `firmware_spt.bin` at `0x60000000`: it lands
+any other fuses. Don't write `firmware_spt.bin` at `0x60000000`: it lands
 on top of the FCB and IVT, and the board falls back to the serial
 downloader.
 
@@ -186,6 +218,8 @@ downloader.
 | `lib/Adafruit_TinyUSB_Arduino/` | The USB stack (TinyUSB) with the team's Teensy 4 port (changes marked `TEENSY4 PORT`) |
 | `include/teensy_usb_disabled_fix.h` | Works around a Teensyduino 1.62 bug |
 | `src/spt_vectors.c`, `ld/imxrt1062_spt.ld`, `scripts/spt_bin.py` | The flash layout SPT expects |
+| `write_parameters.json` | SPT's write configuration: the fuses the board needs |
+| `PCB/` | The board's KiCad schematic, layout and footprints, and the Gerber files |
 
 ## Known limitations
 
@@ -207,9 +241,12 @@ downloader.
   has the rest filled from the read-ahead buffer's leftover data: an earlier
   read of this drive, or of a drive plugged in earlier without unplugging
   the bridge. The phone sees a successful copy. Normal drives don't do this,
-  and nothing is ever written to the drive. Accepted (2026-12-05).
+  and nothing is ever written to the drive. Field procedure: unplug the
+  bridge after each citizen's drive. Accepted (2026-12-05); the planned fix
+  is in the repository README.
 - The USB vendor/product ID is still Adafruit's test ID (`0x239A`/`0xCAFE`).
-- Secure boot (HAB) isn't set up: anyone with the board, the boot switch and NXP's tools can reflash it.
+- Secure boot (HAB) isn't set up: anyone with the board and NXP's tools can
+  reflash it.
 
 ## Licenses
 

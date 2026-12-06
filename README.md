@@ -105,7 +105,9 @@ workspace for the MIMXRT1062 with FlexSPI NOR (Winbond W25Q32JV template,
 image** view. Set the switch back to **00** and power it up: slow blink.
 - Don't use PlatformIO's Upload; Teensy Loader can't program the PCB.
 - Don't write `firmware_spt.bin` at `0x60000000`.
-- **If SPT asks to burn fuses, click Cancel.**
+- **If SPT asks to burn fuses, click Cancel** on the team's PCB. A newly
+  assembled PCB needs one fuse burned first; that README explains which, and
+  how `write_parameters.json` sets it.
 
 **Teensy 4.1 (either build):** select the environment, click **Upload**,
 then **press the Program button** on the Teensy. The board has Adafruit's
