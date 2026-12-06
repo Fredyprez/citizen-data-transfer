@@ -209,3 +209,4 @@ The software is complete.
 - The USB vendor/product ID is still Adafruit's test ID (`0x239A`/`0xCAFE`).
 - No secure boot: anyone with the board and the right tools can reflash it.
 
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
