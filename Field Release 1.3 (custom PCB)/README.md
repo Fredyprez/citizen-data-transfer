@@ -220,6 +220,7 @@ downloader.
 | `src/spt_vectors.c`, `ld/imxrt1062_spt.ld`, `scripts/spt_bin.py` | The flash layout SPT expects |
 | `write_parameters.json` | SPT's write configuration: the fuses the board needs |
 | `PCB/` | The board's KiCad schematic, layout and footprints, and the Gerber files |
+| `Custom PCB Enclosure.stl` | The 3D-printable enclosure for the board. Dimensions are in millimetres. |
 
 ## Known limitations
 
