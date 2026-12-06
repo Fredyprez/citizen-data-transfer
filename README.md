@@ -69,7 +69,8 @@ each. The Diagnostic Build only adds its tools from `diag/`.
 
 ## Building (all three)
 
-The two field release images (the "File to flash" above) are in the
+The two field release images (`firmware_ivt.bin` for the custom PCB,
+`firmware.hex` for the Teensy 4.1) are in the
 repository, so they can be flashed without building. They are stored byte
 for byte (`.gitattributes` marks `*.hex` and `*.bin` as binary), so a fresh
 clone matches the hashes above on any OS. Everything else under each
@@ -82,10 +83,18 @@ including the Diagnostic Build's image: build it before flashing.
    image.
 3. **Build** (the check mark in the status bar), or `pio run -e <build
    environment>`.
-4. For a field release, check the image against the hash above:
-   - Windows: `certutil -hashfile <file to flash> SHA256`
-   - macOS: `shasum -a 256 <file to flash>`
-   - Linux: `sha256sum <file to flash>`
+4. For a field release, check the image against the hash above. Run the
+   command from the build's folder:
+
+   Custom PCB (`firmware_ivt.bin`):
+   - Windows: `certutil -hashfile .pio\build\field_pcb\firmware_ivt.bin SHA256`
+   - macOS: `shasum -a 256 .pio/build/field_pcb/firmware_ivt.bin`
+   - Linux: `sha256sum .pio/build/field_pcb/firmware_ivt.bin`
+
+   Teensy 4.1 (`firmware.hex`):
+   - Windows: `certutil -hashfile .pio\build\field_teensy41\firmware.hex SHA256`
+   - macOS: `shasum -a 256 .pio/build/field_teensy41/firmware.hex`
+   - Linux: `sha256sum .pio/build/field_teensy41/firmware.hex`
 
 ## Flashing
 
