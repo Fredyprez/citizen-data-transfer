@@ -96,6 +96,26 @@ including the Diagnostic Build's image: build it before flashing.
    - macOS: `shasum -a 256 .pio/build/field_teensy41/firmware.hex`
    - Linux: `sha256sum .pio/build/field_teensy41/firmware.hex`
 
+## CPU clock speed
+
+All three builds run the CPU at **600 MHz**, the Teensy default. Release 1.3
+was tested at that speed, and the published hashes are for it.
+
+| Board | Chip | Rated maximum | Speeds within the rating (MHz) |
+|---|---|---|---|
+| Teensy 4.1 | MIMXRT1062DVJ6 (commercial) | 600 MHz | **600 (current)**, 528, 450, 396, 240, 180, 150 |
+| Custom PCB | MIMXRT1062CVJ5B (industrial), per the schematic | 528 MHz | 528, 450, 396, 240, 180, 150 |
+
+
+**Where to change it:** `platformio.ini` in the build's folder. Add one line
+under `board = ...`
+
+The value is in Hz, so 150 MHz is `150000000`. Remove the line to go back to
+600 MHz. The Teensy core sets the matching core voltage at start-up.
+
+- The USB ports keep their own 480 MHz clocks. A lower CPU speed saves power
+  but slows the internal bus that carries the data.
+
 ## Flashing
 
 **Custom PCB:** follow `Field Release 1.3 (custom PCB)\README.md`,
