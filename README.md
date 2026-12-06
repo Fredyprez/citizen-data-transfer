@@ -153,12 +153,28 @@ The software is complete.
   or the evidence.
 - The 20 s drive timeout assumes the phone waits 30 s per command. The
   iPhone's own timeout hasn't been measured.
-- A read the drive reports as successful isn't checked for length. A faulty
-  or malicious drive that sends fewer bytes than asked but reports success
-  has the rest filled from the read-ahead buffer's leftover data: an earlier
-  read of this drive, or of a drive plugged in earlier without unplugging
-  the bridge. The phone sees a successful copy. Normal drives don't do this,
-  and nothing is ever written to the drive. Accepted (2026-12-05).
+- **Bad data from a short read.** A read the drive reports as successful
+  isn't checked for length. A faulty or malicious drive that sends fewer
+  bytes than asked but reports success has the rest filled from the 16 KB
+  read-ahead buffer's leftover data: an earlier read of this drive, or of a
+  drive plugged in earlier. Removing a drive resets the bridge but doesn't
+  clear the buffer; unplugging the bridge does. The phone sees a successful
+  copy. Normal drives don't do this, and nothing is ever written to the
+  drive. Field procedure: unplug the bridge after each citizen's drive.
+  Accepted (2026-12-05); not fixed in release 1.3.
+
+  **Fix for the next release:** two lines in `src/passthrough.cpp`, in all
+  three folders, then rebuild and publish new hashes.
+  1. In `ahead_done_cb()`, fail a read whose status reply (CSW) reports
+     missing data, so the phone gets a read error instead:
+     `bool const ok = cb_data->csw->status == 0 && cb_data->csw->data_residue == 0;`
+  2. In `disk_withdraw()`, clear the buffer when a drive is removed, so one
+     drive's data can't reach the next drive's copy:
+     `memset(s_ahead, 0, sizeof s_ahead);`
+
+  Line 1 catches a drive that reports the shortfall. A drive that lies
+  about it is still not caught, but line 2 limits that to the drive's own
+  data.
 - The USB vendor/product ID is still Adafruit's test ID (`0x239A`/`0xCAFE`).
 - No secure boot: anyone with the board and the right tools can reflash it.
 
